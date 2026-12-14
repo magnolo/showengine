@@ -1,5 +1,10 @@
 <script lang="ts">
 	// The plan for a night as the engine's example arc has it (arcs/club-night.json): intensity over the hours.
+	import type { Content } from './content/en.ts';
+
+	let { t }: { t: Content['night']['arc'] } = $props();
+
+	// The names here are the arc file's; the page shows t.points, in the same order.
 	const points = [
 		{ atMin: 0, name: 'doors', intensity: 0.3 },
 		{ atMin: 60, name: 'warm-up', intensity: 0.5 },
@@ -34,12 +39,8 @@
 
 <div class="scroll">
 	<svg viewBox="0 0 {W} {H}" role="img" aria-labelledby="arc-title arc-desc">
-		<title id="arc-title">The plan for a club night</title>
-		<desc id="arc-desc">
-			Intensity over eight hours: doors at 30 %, warm-up at 50 % after one hour, peak at 95 % after two and a half
-			hours, late at 80 %, closing at 45 % after seven hours, lights up at 25 % after eight. Strobes are allowed
-			from the peak until closing.
-		</desc>
+		<title id="arc-title">{t.title}</title>
+		<desc id="arc-desc">{t.desc}</desc>
 		<defs>
 			<linearGradient id="arc-fill" x1="0" y1="0" x2="0" y2="1">
 				<stop offset="0" stop-color="var(--accent)" stop-opacity="0.28" />
@@ -48,7 +49,7 @@
 		</defs>
 		<line class="base" x1={L} y1={BASE} x2={W - R} y2={BASE} />
 		<rect class="strobe" x={x(strobeFrom)} y={BASE + 34} width={x(strobeTo) - x(strobeFrom)} height="4" rx="2" />
-		<text class="small" x={x(strobeFrom)} y={BASE + 58}>strobes allowed</text>
+		<text class="small" x={x(strobeFrom)} y={BASE + 58}>{t.strobes}</text>
 		<path d={area} fill="url(#arc-fill)" />
 		<path class="curve" d={line} />
 		{#each points as p, i (p.name)}
@@ -58,7 +59,7 @@
 				class="name"
 				x={i === points.length - 1 ? x(p.atMin) - 14 : x(p.atMin)}
 				y={i === points.length - 1 ? y(p.intensity) + 26 : y(p.intensity) - 16}
-				text-anchor={i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle'}>{p.name}</text
+				text-anchor={i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle'}>{t.points[i]}</text
 			>
 			<text
 				class="small"

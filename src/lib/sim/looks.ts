@@ -6,9 +6,8 @@ import { BAR_S, BEAT_S, STEP_S, musicAt, type Music } from './track';
 export const STRIPS = 6;
 
 export interface LookInfo {
+	/** Also the key of the reason shown beside it (content/*.ts, stage.reasons). */
 	id: string;
-	/** Why the director of the sketch chose it, in the manner of the engine's decision log. */
-	reason: string;
 }
 
 type Look = (out: Float32Array, s: number, u: number, m: Music, time: number) => void;
@@ -97,12 +96,12 @@ const weave: Look = (out, s, u, m, time) => {
 
 /** One entry per four bars of the loop. */
 const SCHEDULE: { look: Look; info: LookInfo; fadeBeats: number }[] = [
-	{ look: pulse, info: { id: 'pulse', reason: 'steady groove → a look that rides the kick' }, fadeBeats: 1 },
-	{ look: chase, info: { id: 'chase', reason: 'four bars shown → change on the phrase, keep the energy' }, fadeBeats: 1 },
-	{ look: swell, info: { id: 'swell', reason: 'the lows left → a break: calm, nothing flashes' }, fadeBeats: 2 },
-	{ look: rise, info: { id: 'rise', reason: 'tension building → fill towards the drop' }, fadeBeats: 2 },
-	{ look: burst, info: { id: 'burst', reason: 'the drop → the hardest look, a cut and not a fade' }, fadeBeats: 0 },
-	{ look: weave, info: { id: 'weave', reason: 'peak held four bars → vary, stay bright' }, fadeBeats: 1 }
+	{ look: pulse, info: { id: 'pulse' }, fadeBeats: 1 },
+	{ look: chase, info: { id: 'chase' }, fadeBeats: 1 },
+	{ look: swell, info: { id: 'swell' }, fadeBeats: 2 },
+	{ look: rise, info: { id: 'rise' }, fadeBeats: 2 },
+	{ look: burst, info: { id: 'burst' }, fadeBeats: 0 },
+	{ look: weave, info: { id: 'weave' }, fadeBeats: 1 }
 ];
 
 const slot = (m: Music) => Math.floor(m.bar / 4) % SCHEDULE.length;
