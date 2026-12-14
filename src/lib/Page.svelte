@@ -630,11 +630,38 @@ pnpm engine live --config show.json</code></pre>
 			grid-template-columns: repeat(2, 1fr);
 		}
 	}
+	/* On a phone the groups of cards become rows to swipe through, edge to edge, so the page is not one long column. */
 	@media (max-width: 620px) {
 		.steps,
 		.figures,
 		.grid {
-			grid-template-columns: 1fr;
+			display: flex;
+			gap: 12px;
+			margin-inline: -24px;
+			padding-inline: 24px;
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			scroll-padding-inline: 24px;
+			overscroll-behavior-x: contain;
+			scrollbar-width: none;
+			-webkit-overflow-scrolling: touch;
+		}
+		.steps::-webkit-scrollbar,
+		.figures::-webkit-scrollbar,
+		.grid::-webkit-scrollbar {
+			display: none;
+		}
+		.steps > *,
+		.figures > *,
+		.grid > * {
+			flex: 0 0 82%;
+			scroll-snap-align: start;
+		}
+		.figures > * {
+			flex-basis: 68%;
+		}
+		.grid > * {
+			flex-basis: 74%;
 		}
 		.card {
 			padding: 22px;

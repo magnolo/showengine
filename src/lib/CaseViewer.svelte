@@ -62,7 +62,7 @@
 	let active = $state(0);
 	let ready = $state(false);
 	let failed = $state(false);
-	let labels = $state<{ key: string; x: number; y: number; show: boolean }[]>([]);
+	let labels = $state<{ key: string; x: number; y: number; ax: number; ay: number; show: boolean }[]>([]);
 
 	let select: (i: number) => void = () => {};
 	function choose(i: number) {
@@ -74,8 +74,8 @@
 		let stop = () => {};
 		let started = false;
 		const io = new IntersectionObserver(
-			([entry]) => {
-				if (!entry.isIntersecting || started) return;
+			(entries) => {
+				if (!entries.some((e) => e.isIntersecting) || started) return;
 				started = true;
 				io.disconnect();
 				start()
@@ -154,7 +154,7 @@
 
 		type Loaded = {
 			root: import('three').Group;
-			anchors: { def: LabelDef; at: import('three').Vector3 }[];
+			anchors: { def: LabelDef; at: import('three').Vector3; core: import('three').Vector3; tip: import('three').Vector3 }[];
 			size: number;
 			height: number;
 		};
@@ -232,8 +232,34 @@
 					const o = byName.get(n);
 					if (o) b.expandByObject(o);
 				}
-				return b.isEmpty() ? [] : [{ def, at: b.getCenter(new THREE.Vector3()) }];
+				if (b.isEmpty()) return [];
+				// The label is tied to the socket's face outside the case, not to its middle inside: the middle is moved
+				// out through the wall it sits in, the one it is nearest to. `core` stays inside, for the cover test.
+				const core = b.getCenter(new THREE.Vector3());
+				const at = core.clone();
+				const nearX = size.x / 2 - Math.abs(at.x);
+				const nearZ = size.z / 2 - Math.abs(at.z);
+				const out = new THREE.Vector3();
+				if (nearX < nearZ) {
+					out.x = Math.sign(at.x);
+					at.x = out.x * (size.x / 2 + 0.008);
+				} else {
+					out.z = Math.sign(at.z);
+					at.z = out.z * (size.z / 2 + 0.008);
+				}
+				return [{ def, at, core, out, tip: at.clone() }];
 			});
+			// The label itself stands away from the case, straight out from its wall, with a line back to the socket.
+			// Neighbours on one wall stand at three distances in turn, so that their texts do not run into each other.
+			const walls = new Map<string, typeof anchors>();
+			for (const a of anchors) {
+				const wall = `${a.out.x},${a.out.z}`;
+				walls.set(wall, [...(walls.get(wall) ?? []), a]);
+			}
+			for (const row of walls.values()) {
+				row.sort((a, b) => (a.out.x ? a.at.z - b.at.z : a.at.x - b.at.x));
+				row.forEach((a, i) => a.tip.addScaledVector(a.out, 0.022 + 0.026 * (i % 3)));
+			}
 			// The brand, as if pad-printed on the lid: along the socket wall, to be read from the first view.
 			const brand = new THREE.Mesh(new THREE.PlaneGeometry(1, BRAND_H / BRAND_W), brandMaterial);
 			const bw = size.x * 0.5;
@@ -298,9 +324,13 @@
 
 		let current: Loaded | undefined;
 
+		let fitK = 1;
+		const narrowK = () => Math.max(1, 1.35 / camera.aspect);
 		function frame(l: Loaded) {
 			// From the side of the sockets: their wall is the design's far end, which is -z here.
-			const d = l.size * 1.6;
+			// A narrow view (a phone) sees less to the sides, so the camera stands further back.
+			fitK = narrowK();
+			const d = l.size * 1.6 * fitK;
 			controls.target.set(0, l.height * 0.1, 0);
 			camera.position.set(d * 0.5, d * 0.42, -d * 0.76);
 			// The key stands in front of the socket wall (-z), a little to the left and above.
@@ -320,7 +350,7 @@
 				if (current) current.root.visible = false;
 				current = l;
 				l.root.visible = true;
-				labels = l.anchors.map((a) => ({ key: a.def.key, x: 0, y: 0, show: false }));
+				labels = l.anchors.map((a) => ({ key: a.def.key, x: 0, y: 0, ax: 0, ay: 0, show: false }));
 				frame(l);
 				ready = true;
 			};
@@ -342,16 +372,43 @@
 			renderer.setSize(w, h, false);
 			camera.aspect = w / h;
 			camera.updateProjectionMatrix();
+			// Keep the case in the picture when the view changes shape, without undoing how it was turned.
+			const k = narrowK();
+			if (current && Math.abs(k - fitK) > 0.01) {
+				camera.position.sub(controls.target).multiplyScalar(k / fitK).add(controls.target);
+				fitK = k;
+			}
 		}
 		const ro = new ResizeObserver(resize);
 		ro.observe(host);
 		resize();
 
 		let visible = true;
-		const io = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting));
+		// Several changes can arrive at once; only the last one says how things are now.
+		const io = new IntersectionObserver((entries) => (visible = entries[entries.length - 1].isIntersecting));
 		io.observe(host);
 
 		const p = new THREE.Vector3();
+		// A label shows only while its socket can be seen: a ray from the eye to the socket must not meet the case
+		// more than a socket's depth before it gets there. Looked at every few frames; it costs a pass over the model.
+		const ray = new THREE.Raycaster();
+		const dir = new THREE.Vector3();
+		const DEPTH = 0.04; // metres: how far in front of a socket's middle its own face and flange may lie
+		let covered: boolean[] = [];
+		let coveredFor: Loaded | undefined;
+		let n = 0;
+		function lookForCover(l: Loaded) {
+			if (coveredFor !== l) covered = [];
+			coveredFor = l;
+			for (let i = 0; i < l.anchors.length; i++) {
+				const far = dir.copy(l.anchors[i].core).sub(camera.position).length();
+				ray.set(camera.position, dir.divideScalar(far));
+				ray.far = far;
+				const hit = ray.intersectObject(l.root, true).find((x) => (x.object as import('three').Mesh).material !== brandMaterial);
+				covered[i] = !!hit && hit.distance < far - DEPTH;
+			}
+		}
+
 		let raf = 0;
 		function tick() {
 			raf = requestAnimationFrame(tick);
@@ -359,6 +416,7 @@
 			controls.update();
 			renderer.render(scene, camera);
 
+			if (n++ % 6 === 0 || coveredFor !== current) lookForCover(current);
 			const w = host.clientWidth;
 			const h = host.clientHeight;
 			for (let i = 0; i < current.anchors.length; i++) {
@@ -366,9 +424,14 @@
 				p.copy(a.at).project(camera);
 				const l = labels[i];
 				if (!l) continue;
-				l.x = Math.round((p.x * 0.5 + 0.5) * w);
+				// A label near the edge is pushed in so that it is not cut off.
+				const edge = 62;
+				l.ax = Math.round((p.x * 0.5 + 0.5) * w);
+				l.ay = Math.round((-p.y * 0.5 + 0.5) * h);
+				p.copy(a.tip).project(camera);
+				l.x = Math.min(w - edge, Math.max(edge, Math.round((p.x * 0.5 + 0.5) * w)));
 				l.y = Math.round((-p.y * 0.5 + 0.5) * h);
-				l.show = p.z < 1;
+				l.show = p.z < 1 && !covered[i];
 			}
 		}
 		select(active);
@@ -397,6 +460,14 @@
 	<div class="scene" bind:this={host}>
 		<canvas bind:this={canvas} aria-label={t.items[active].alt}></canvas>
 		{#if ready}
+			<svg class="leads" aria-hidden="true">
+				{#each labels as l (l.key)}
+					<g class:show={l.show}>
+						<line x1={l.ax} y1={l.ay} x2={l.x} y2={l.y} />
+						<circle cx={l.ax} cy={l.ay} r="3" />
+					</g>
+				{/each}
+			</svg>
 			{#each labels as l (l.key)}
 				<span class="label" class:show={l.show} style:left="{l.x}px" style:top="{l.y}px">
 					{t.items[active].labels[l.key]}
@@ -455,11 +526,11 @@
 	}
 	.label {
 		position: absolute;
-		transform: translate(-50%, calc(-100% - 12px));
+		transform: translate(-50%, -50%);
 		padding: 4px 10px;
 		border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
 		border-radius: 999px;
-		background: color-mix(in srgb, var(--bg) 82%, transparent);
+		background: color-mix(in srgb, var(--bg) 88%, transparent);
 		backdrop-filter: blur(6px);
 		-webkit-backdrop-filter: blur(6px);
 		color: var(--ink);
@@ -473,14 +544,29 @@
 	.label.show {
 		opacity: 1;
 	}
-	.label::after {
-		content: '';
+	.leads {
 		position: absolute;
-		left: 50%;
-		top: 100%;
-		width: 1px;
-		height: 12px;
-		background: color-mix(in srgb, var(--accent) 70%, transparent);
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+		pointer-events: none;
+	}
+	.leads g {
+		opacity: 0;
+		transition: opacity 0.25s var(--ease);
+	}
+	.leads g.show {
+		opacity: 1;
+	}
+	.leads line {
+		stroke: color-mix(in srgb, var(--accent) 70%, transparent);
+		stroke-width: 1;
+	}
+	.leads circle {
+		fill: var(--accent);
+		stroke: var(--bg);
+		stroke-width: 1.5;
 	}
 	.foot {
 		display: grid;

@@ -82,6 +82,9 @@
 			glow.height = Math.round(h / 3);
 			const f = Math.max(0.48 * w, 0.6 * h);
 			const up = 1.2; // metres from the eye to the ceiling
+			// On a narrow screen the fan of strips is pulled in, so that all six are in the picture and not two.
+			const fx = Math.min(f, 0.62 * w);
+			const thick = w < 720 ? 1.5 : 1;
 			// The strips run to the middle and end just above the read-out, wherever the text below has put it.
 			const cx = w / 2;
 			// The strips run on behind the glass of the panel and meet there.
@@ -92,9 +95,9 @@
 				for (let i = 0; i < N; i++) {
 					const z = 0.8 + (5 * i) / (N - 1);
 					const k = s * N + i;
-					px[k] = cx + (f * x) / z;
+					px[k] = cx + (fx * x) / z;
 					py[k] = horizon - (f * up) / z;
-					pr[k] = Math.max(1, (f * 0.0105) / z);
+					pr[k] = Math.max(1, (f * 0.0105 * thick) / z);
 				}
 			}
 		}
@@ -212,8 +215,9 @@
 			if (!raf) draw();
 		});
 		ro.observe(host);
-		const io = new IntersectionObserver(([entry]) => {
-			visible = entry.isIntersecting;
+		// Several changes can arrive at once; only the last one says how things are now.
+		const io = new IntersectionObserver((entries) => {
+			visible = entries[entries.length - 1].isIntersecting;
 			if (visible && !raf && !still) raf = requestAnimationFrame(loop);
 		});
 		io.observe(host);
@@ -455,6 +459,12 @@
 		color: var(--muted);
 		font-size: 12px;
 		line-height: 1.45;
+	}
+	/* On a phone the text is taller than the screen: leave the strips a third of it before the panel begins. */
+	@media (max-width: 720px) {
+		.content {
+			padding-top: max(120px, 36svh);
+		}
 	}
 	@media (max-width: 520px) {
 		.reason {
