@@ -145,7 +145,7 @@ export const en = {
 			failed: 'The 3D view could not be shown in this browser.',
 			items: [
 				{
-					name: 'Control case',
+					name: 'Engine Box',
 					text: 'The single-board computer, a network switch, the USB audio interface and their 5 V supply. In the walls: mains in, audio in on two RCA sockets, USB, and three Ethernet sockets.',
 					alt: '3D model of the control case, which can be turned.',
 					labels: {
@@ -160,7 +160,7 @@ export const en = {
 					} as Record<string, string>
 				},
 				{
-					name: 'Power node case',
+					name: 'Light Box',
 					text: 'A 12 V supply, a WLED controller and a distribution block with a fuse on every line. In the walls: mains in, Ethernet in, and four XLR outputs that carry 12 V and data to the strips.',
 					alt: '3D model of the power node case, which can be turned.',
 					labels: {

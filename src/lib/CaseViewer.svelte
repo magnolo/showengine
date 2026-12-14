@@ -11,9 +11,10 @@
 
 	type LabelDef = { key: string; meshes: string[] };
 	/** `sockets`: the D-size reference bodies and what each one is from outside. */
-	const CASES: { file: string; lid: string; base: string; sockets: Record<string, DKind>; labels: LabelDef[] }[] = [
+	const CASES: { file: string; model: string; lid: string; base: string; sockets: Record<string, DKind>; labels: LabelDef[] }[] = [
 		{
 			file: '/models/control-case.glb',
+			model: 'engine',
 			lid: 'ControlLid',
 			base: 'ControlBase',
 			sockets: { REF_D_RCA_L: 'rca-white', REF_D_RCA_R: 'rca-red', REF_D_USB: 'usb', REF_D_RJ45_1: 'rj45', REF_D_RJ45_2: 'rj45', REF_D_RJ45_3: 'rj45' },
@@ -26,6 +27,7 @@
 		},
 		{
 			file: '/models/power-case.glb',
+			model: 'light',
 			lid: 'PowerLid',
 			base: 'PowerBase',
 			sockets: { REF_XLR1: 'xlr', REF_XLR2: 'xlr', REF_XLR3: 'xlr', REF_XLR4: 'xlr', REF_RJ45: 'rj45' },
@@ -54,8 +56,8 @@
 		[/^FUSE_/, { metalness: 0, roughness: 0.4 }]
 	];
 
-	/** The name on the hardware. */
-	const BRAND = 'GlitterWare';
+	/** The name on the hardware; each case carries its own model name beneath it. */
+	const BRAND = 'GlitterBox';
 
 	let host: HTMLDivElement;
 	let canvas: HTMLCanvasElement;
@@ -158,44 +160,55 @@
 			size: number;
 			height: number;
 		};
-		// The word itself, drawn once into a texture.
+		// The name and, beneath it, the model, drawn into one texture for each case.
 		const BRAND_W = 1024;
-		const BRAND_H = 160;
-		const word = document.createElement('canvas');
-		word.width = BRAND_W;
-		word.height = BRAND_H;
-		const wctx = word.getContext('2d')!;
+		const BRAND_H = 236;
 		await document.fonts.load("700 120px 'Inter Variable'").catch(() => {});
-		wctx.font = "700 120px 'Inter Variable', Inter, system-ui, sans-serif";
-		wctx.textBaseline = 'middle';
-		wctx.fillStyle = '#fff';
-		wctx.letterSpacing = '-2px';
-		// The mark first: five bars, the middle one tallest, as in the page's own logo.
-		const barW = 15;
-		const barGap = 9;
-		[0.16, 0.42, 1, 0.42, 0.16].forEach((part, i) => {
-			const bh = Math.max(barW, part * 112);
-			wctx.globalAlpha = [0.45, 0.7, 1, 0.7, 0.45][i];
-			wctx.beginPath();
-			wctx.roundRect(i * (barW + barGap), (BRAND_H - bh) / 2, barW, bh, barW / 2);
-			wctx.fill();
-		});
-		wctx.globalAlpha = 1;
-		const textX = 5 * (barW + barGap) + 22;
-		wctx.fillText(BRAND, textX, BRAND_H / 2 + 6, BRAND_W - textX);
-		const wordTexture = new THREE.CanvasTexture(word);
-		wordTexture.colorSpace = THREE.SRGBColorSpace;
-		wordTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
-		const brandMaterial = new THREE.MeshStandardMaterial({
-			map: wordTexture,
-			color: 0xdfe3e8,
-			transparent: true,
-			depthWrite: false,
-			roughness: 0.45,
-			metalness: 0,
-			polygonOffset: true,
-			polygonOffsetFactor: -2
-		});
+		const brandMaterials = new Set<import('three').Material>();
+		function brandFor(model: string) {
+			const word = document.createElement('canvas');
+			word.width = BRAND_W;
+			word.height = BRAND_H;
+			const wctx = word.getContext('2d')!;
+			const mid = 80;
+			wctx.font = "700 120px 'Inter Variable', Inter, system-ui, sans-serif";
+			wctx.textBaseline = 'middle';
+			wctx.fillStyle = '#fff';
+			wctx.letterSpacing = '-2px';
+			// The mark first: five bars, the middle one tallest, as in the page's own logo.
+			const barW = 15;
+			const barGap = 9;
+			[0.16, 0.42, 1, 0.42, 0.16].forEach((part, i) => {
+				const bh = Math.max(barW, part * 112);
+				wctx.globalAlpha = [0.45, 0.7, 1, 0.7, 0.45][i];
+				wctx.beginPath();
+				wctx.roundRect(i * (barW + barGap), mid - bh / 2, barW, bh, barW / 2);
+				wctx.fill();
+			});
+			wctx.globalAlpha = 1;
+			const textX = 5 * (barW + barGap) + 22;
+			wctx.fillText(BRAND, textX, mid + 6, BRAND_W - textX);
+			// The model, smaller and widely spaced, under the start of the word.
+			wctx.font = "500 76px 'Inter Variable', Inter, system-ui, sans-serif";
+			wctx.letterSpacing = '12px';
+			wctx.globalAlpha = 0.8;
+			wctx.fillText(model, textX + 4, 190);
+			const texture = new THREE.CanvasTexture(word);
+			texture.colorSpace = THREE.SRGBColorSpace;
+			texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+			const material = new THREE.MeshStandardMaterial({
+				map: texture,
+				color: 0xdfe3e8,
+				transparent: true,
+				depthWrite: false,
+				roughness: 0.45,
+				metalness: 0,
+				polygonOffset: true,
+				polygonOffsetFactor: -2
+			});
+			brandMaterials.add(material);
+			return material;
+		}
 		const loaded: (Loaded | undefined)[] = [];
 		const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
@@ -261,11 +274,14 @@
 				row.forEach((a, i) => a.tip.addScaledVector(a.out, 0.022 + 0.026 * (i % 3)));
 			}
 			// The brand, as if pad-printed on the lid: along the socket wall, to be read from the first view.
-			const brand = new THREE.Mesh(new THREE.PlaneGeometry(1, BRAND_H / BRAND_W), brandMaterial);
-			const bw = size.x * 0.5;
+			const brand = new THREE.Mesh(new THREE.PlaneGeometry(1, BRAND_H / BRAND_W), brandFor(c.model));
+			const bw = 0.074;
 			brand.scale.setScalar(bw);
 			brand.rotation.set(-Math.PI / 2, 0, Math.PI);
-			brand.position.set(-size.x * 0.5 + bw * 0.5 + size.x * 0.06, size.y + 0.00015, -size.z * 0.5 + size.z * 0.085);
+			// In the left corner of the first view, the same size and the same distance in from both edges on every case:
+			// 18 mm, which on both lids is clear of the screws and ends before the first row of slots.
+			const inset = 0.018;
+			brand.position.set(size.x * 0.5 - bw * 0.5 - inset, size.y + 0.00015, -size.z * 0.5 + inset + (bw * BRAND_H) / BRAND_W / 2);
 			const whole = new THREE.Group();
 			whole.add(root, brand);
 			whole.visible = false;
@@ -404,7 +420,7 @@
 				const far = dir.copy(l.anchors[i].core).sub(camera.position).length();
 				ray.set(camera.position, dir.divideScalar(far));
 				ray.far = far;
-				const hit = ray.intersectObject(l.root, true).find((x) => (x.object as import('three').Mesh).material !== brandMaterial);
+				const hit = ray.intersectObject(l.root, true).find((x) => !brandMaterials.has((x.object as import('three').Mesh).material as import('three').Material));
 				covered[i] = !!hit && hit.distance < far - DEPTH;
 			}
 		}

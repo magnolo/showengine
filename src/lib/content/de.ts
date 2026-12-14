@@ -147,7 +147,7 @@ export const de: Content = {
 			failed: 'Die 3D-Ansicht kann in diesem Browser nicht gezeigt werden.',
 			items: [
 				{
-					name: 'Steuergehäuse',
+					name: 'Engine Box',
 					text: 'Der Einplatinencomputer, ein Netzwerk-Switch, das USB-Audiointerface und ihr 5-V-Netzteil. In den Wänden: Netzeingang, Audioeingang auf zwei Cinch-Buchsen, USB und drei Ethernet-Buchsen.',
 					alt: '3D-Modell des Steuergehäuses, das sich drehen lässt.',
 					labels: {
@@ -162,7 +162,7 @@ export const de: Content = {
 					}
 				},
 				{
-					name: 'Power-Node-Gehäuse',
+					name: 'Light Box',
 					text: 'Ein 12-V-Netzteil, ein WLED-Controller und ein Verteilerblock mit einer Sicherung auf jeder Leitung. In den Wänden: Netzeingang, Ethernet-Eingang und vier XLR-Ausgänge, die 12 V und Daten zu den Streifen führen.',
 					alt: '3D-Modell des Power-Node-Gehäuses, das sich drehen lässt.',
 					labels: {
