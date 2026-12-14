@@ -51,6 +51,10 @@ npx @gltf-transform/cli optimize in.glb static/models/control-case.glb \
   --compress meshopt --simplify true --simplify-error 0.0005 --join false --flatten false --instance false --palette false
 ```
 
+The cases on the page have rounded corners that the designs do not: before each export the four upright outer
+edges of base and lid get a 5 mm fillet and the top and bottom rims a 1.4 mm one, and the fillets are undone
+afterwards, so the design files stay as they are.
+
 The viewer finds bodies by name (`ControlBase`, `ControlLid`, `REF_D_RJ45_1`, `REF_IEC_Flange`, `WIRE_…_1`): the
 lists at the top of `CaseViewer.svelte` say which reference body is which socket and which gets a label. The
 sockets' faces and the mains inlet's switch are drawn by `caseParts.ts`, not taken from the design.

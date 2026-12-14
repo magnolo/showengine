@@ -143,8 +143,6 @@ export const de: Content = {
 			title: 'Zwei eigens gebaute Gehäuse',
 			intro: 'Die Teile einer Installation kommen in zwei dafür gebaute Gehäuse mit Clips für die Hutschiene: eines für das Gehirn, eines für jede Streifengruppe. Das sind die Entwürfe, nach denen sie gebaut werden.',
 			hint: 'Zum Drehen ziehen.',
-			lidOn: 'Deckel auf',
-			lidOff: 'Deckel ab',
 			loading: 'Modell wird geladen …',
 			failed: 'Die 3D-Ansicht kann in diesem Browser nicht gezeigt werden.',
 			items: [

@@ -141,8 +141,6 @@ export const en = {
 			title: 'Two purpose-built cases',
 			intro: 'The parts of an installation go into two cases built for them, with clips for a DIN rail: one for the brain, one for each group of strips. These are the designs they are built from.',
 			hint: 'Drag to turn it.',
-			lidOn: 'Lid on',
-			lidOff: 'Lid off',
 			loading: 'Loading the model …',
 			failed: 'The 3D view could not be shown in this browser.',
 			items: [

@@ -1,6 +1,6 @@
 <script lang="ts">
 	// The two cases as 3D objects: the CAD models (static/models/*.glb, exported from the designs and
-	// compressed), with materials given here, the lid lifted on request, and labels on the ports and the parts.
+	// compressed), with materials given here, the brand on the lid, and labels on the ports.
 	// three.js is loaded only when the viewer scrolls into view.
 	import { onMount } from 'svelte';
 	import type { Content } from './content/en.ts';
@@ -9,7 +9,7 @@
 
 	import type { DKind } from './caseParts.ts';
 
-	type LabelDef = { key: string; meshes: string[]; inside?: boolean };
+	type LabelDef = { key: string; meshes: string[] };
 	/** `sockets`: the D-size reference bodies and what each one is from outside. */
 	const CASES: { file: string; lid: string; base: string; sockets: Record<string, DKind>; labels: LabelDef[] }[] = [
 		{
@@ -21,11 +21,7 @@
 				{ key: 'mains', meshes: ['REF_IEC_Flange'] },
 				{ key: 'audio', meshes: ['REF_D_RCA_L', 'REF_D_RCA_R'] },
 				{ key: 'usb', meshes: ['REF_D_USB'] },
-				{ key: 'eth', meshes: ['REF_D_RJ45_1', 'REF_D_RJ45_2', 'REF_D_RJ45_3'] },
-				{ key: 'computer', meshes: ['REF_Rock_PCB'], inside: true },
-				{ key: 'switch', meshes: ['REF_Switch'], inside: true },
-				{ key: 'interface', meshes: ['REF_UCA222'], inside: true },
-				{ key: 'psu', meshes: ['REF_PSU_RS-25-5'], inside: true }
+				{ key: 'eth', meshes: ['REF_D_RJ45_1', 'REF_D_RJ45_2', 'REF_D_RJ45_3'] }
 			]
 		},
 		{
@@ -36,18 +32,15 @@
 			labels: [
 				{ key: 'mains', meshes: ['REF_IEC_Flange'] },
 				{ key: 'eth', meshes: ['REF_RJ45'] },
-				{ key: 'out', meshes: ['REF_XLR1', 'REF_XLR2', 'REF_XLR3', 'REF_XLR4'] },
-				{ key: 'psu', meshes: ['REF_PSU'], inside: true },
-				{ key: 'controller', meshes: ['REF_Controller'], inside: true },
-				{ key: 'block', meshes: ['REF_DistributionBlock'], inside: true }
+				{ key: 'out', meshes: ['REF_XLR1', 'REF_XLR2', 'REF_XLR3', 'REF_XLR4'] }
 			]
 		}
 	];
 
 	// What each body is made of, by the start of its name; a body no rule names keeps the colour of the design.
 	const LOOKS: [RegExp, { color?: number; metalness: number; roughness: number }][] = [
-		[/^(Control|Power)Base$/, { color: 0x3a3d44, metalness: 0, roughness: 0.82 }],
-		[/^(Control|Power)Lid$/, { color: 0x454951, metalness: 0, roughness: 0.82 }],
+		[/^(Control|Power)Base$/, { color: 0x3a3d44, metalness: 0, roughness: 0.62 }],
+		[/^(Control|Power)Lid$/, { color: 0x454951, metalness: 0, roughness: 0.62 }],
 		[/^DinClip/, { color: 0xe4ee86, metalness: 0, roughness: 0.7 }],
 		[/^REF_PSU/, { color: 0xc4c8cd, metalness: 1, roughness: 0.32 }],
 		[/^REF_(Switch|Controller)/, { color: 0x1a1b1e, metalness: 0.7, roughness: 0.42 }],
@@ -61,13 +54,15 @@
 		[/^FUSE_/, { metalness: 0, roughness: 0.4 }]
 	];
 
+	/** The name on the hardware. */
+	const BRAND = 'GlitterWare';
+
 	let host: HTMLDivElement;
 	let canvas: HTMLCanvasElement;
 	let active = $state(0);
-	let open = $state(false);
 	let ready = $state(false);
 	let failed = $state(false);
-	let labels = $state<{ key: string; x: number; y: number; show: boolean; inside: boolean }[]>([]);
+	let labels = $state<{ key: string; x: number; y: number; show: boolean }[]>([]);
 
 	let select: (i: number) => void = () => {};
 	function choose(i: number) {
@@ -110,30 +105,40 @@
 		const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 		renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
 		renderer.toneMapping = THREE.ACESFilmicToneMapping;
-		renderer.toneMappingExposure = 1.3;
+		renderer.toneMappingExposure = 1.05;
 		renderer.shadowMap.enabled = true;
 		renderer.shadowMap.type = THREE.PCFShadowMap;
 
 		const scene = new THREE.Scene();
 		const pmrem = new THREE.PMREMGenerator(renderer);
 		scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-		scene.environmentIntensity = 1;
+		// The room only fills in and gives the metal something to mirror; the shape comes from the three lamps below.
+		scene.environmentIntensity = 0.4;
 
-		const key = new THREE.DirectionalLight(0xffffff, 2.4);
+		// Three lamps as in a product photograph. The key, warm, high and to the left of the first view, throws the
+		// shadow. The fill, cool and weak, rides with the camera so that no side is ever left dark. The rim, from
+		// behind and above, draws a bright line along the far edges and lifts the case off the page.
+		const key = new THREE.DirectionalLight(0xfff1dc, 3.0);
 		key.castShadow = true;
 		key.shadow.mapSize.set(2048, 2048);
 		key.shadow.radius = 6;
 		key.shadow.bias = -0.0004;
 		scene.add(key, key.target);
-		const rim = new THREE.DirectionalLight(0xe4ee86, 0.9);
+		const rim = new THREE.DirectionalLight(0xdfe9ff, 1.5);
 		scene.add(rim);
+		const accent = new THREE.DirectionalLight(0xe4ee86, 0.7);
+		scene.add(accent);
+		const fill = new THREE.DirectionalLight(0xbfd0ff, 0.75);
 
-		const floor = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.ShadowMaterial({ opacity: 0.3 }));
+		const floor = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.ShadowMaterial({ opacity: 0.42 }));
 		floor.rotation.x = -Math.PI / 2;
 		floor.receiveShadow = true;
 		scene.add(floor);
 
 		const camera = new THREE.PerspectiveCamera(28, 1, 0.01, 20);
+		fill.position.set(0.5, 0.25, 0);
+		camera.add(fill);
+		scene.add(camera);
 		const controls = new OrbitControls(camera, canvas);
 		controls.enableDamping = true;
 		controls.enableZoom = false;
@@ -149,13 +154,48 @@
 
 		type Loaded = {
 			root: import('three').Group;
-			lid: import('three').Object3D | undefined;
-			lidMaterial: import('three').MeshStandardMaterial | undefined;
-			lidY: number;
 			anchors: { def: LabelDef; at: import('three').Vector3 }[];
 			size: number;
 			height: number;
 		};
+		// The word itself, drawn once into a texture.
+		const BRAND_W = 1024;
+		const BRAND_H = 160;
+		const word = document.createElement('canvas');
+		word.width = BRAND_W;
+		word.height = BRAND_H;
+		const wctx = word.getContext('2d')!;
+		await document.fonts.load("700 120px 'Inter Variable'").catch(() => {});
+		wctx.font = "700 120px 'Inter Variable', Inter, system-ui, sans-serif";
+		wctx.textBaseline = 'middle';
+		wctx.fillStyle = '#fff';
+		wctx.letterSpacing = '-2px';
+		// The mark first: five bars, the middle one tallest, as in the page's own logo.
+		const barW = 15;
+		const barGap = 9;
+		[0.16, 0.42, 1, 0.42, 0.16].forEach((part, i) => {
+			const bh = Math.max(barW, part * 112);
+			wctx.globalAlpha = [0.45, 0.7, 1, 0.7, 0.45][i];
+			wctx.beginPath();
+			wctx.roundRect(i * (barW + barGap), (BRAND_H - bh) / 2, barW, bh, barW / 2);
+			wctx.fill();
+		});
+		wctx.globalAlpha = 1;
+		const textX = 5 * (barW + barGap) + 22;
+		wctx.fillText(BRAND, textX, BRAND_H / 2 + 6, BRAND_W - textX);
+		const wordTexture = new THREE.CanvasTexture(word);
+		wordTexture.colorSpace = THREE.SRGBColorSpace;
+		wordTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+		const brandMaterial = new THREE.MeshStandardMaterial({
+			map: wordTexture,
+			color: 0xdfe3e8,
+			transparent: true,
+			depthWrite: false,
+			roughness: 0.45,
+			metalness: 0,
+			polygonOffset: true,
+			polygonOffsetFactor: -2
+		});
 		const loaded: (Loaded | undefined)[] = [];
 		const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
@@ -164,7 +204,6 @@
 			const gltf = await loader.loadAsync(c.file);
 			const root = gltf.scene;
 			const byName = new Map<string, import('three').Object3D>();
-			let lidMaterial: import('three').MeshStandardMaterial | undefined;
 			root.traverse((o) => {
 				if (o.name) byName.set(o.name, o);
 				const mesh = o as import('three').Mesh;
@@ -179,7 +218,6 @@
 					roughness: look?.roughness ?? 0.6
 				});
 				mesh.material = material;
-				if (o.name === c.lid || o.parent?.name === c.lid) lidMaterial = material;
 			});
 			dress(c, byName);
 			// Stand the case on the floor, centred.
@@ -196,10 +234,17 @@
 				}
 				return b.isEmpty() ? [] : [{ def, at: b.getCenter(new THREE.Vector3()) }];
 			});
-			const lid = byName.get(c.lid);
-			root.visible = false;
-			scene.add(root);
-			return { root, lid, lidMaterial, lidY: lid?.position.y ?? 0, anchors, size: Math.hypot(size.x, size.z), height: size.y };
+			// The brand, as if pad-printed on the lid: along the socket wall, to be read from the first view.
+			const brand = new THREE.Mesh(new THREE.PlaneGeometry(1, BRAND_H / BRAND_W), brandMaterial);
+			const bw = size.x * 0.5;
+			brand.scale.setScalar(bw);
+			brand.rotation.set(-Math.PI / 2, 0, Math.PI);
+			brand.position.set(-size.x * 0.5 + bw * 0.5 + size.x * 0.06, size.y + 0.00015, -size.z * 0.5 + size.z * 0.085);
+			const whole = new THREE.Group();
+			whole.add(root, brand);
+			whole.visible = false;
+			scene.add(whole);
+			return { root: whole, anchors, size: Math.hypot(size.x, size.z), height: size.y };
 		}
 
 		// Puts the modelled sockets in front of the design's reference bodies. Works in the design's own
@@ -252,19 +297,20 @@
 		}
 
 		let current: Loaded | undefined;
-		let lift = open ? 1 : 0;
 
 		function frame(l: Loaded) {
 			// From the side of the sockets: their wall is the design's far end, which is -z here.
 			const d = l.size * 1.6;
-			controls.target.set(0, l.height * 0.75, 0);
+			controls.target.set(0, l.height * 0.1, 0);
 			camera.position.set(d * 0.5, d * 0.42, -d * 0.76);
-			key.position.set(-l.size * 0.6, l.size * 1.6, l.size * 0.9);
+			// The key stands in front of the socket wall (-z), a little to the left and above.
+			key.position.set(-l.size * 0.55, l.size * 0.8, -l.size * 1.4);
 			key.target.position.set(0, 0, 0);
 			const s = l.size * 0.9;
 			Object.assign(key.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: 0.01, far: l.size * 5 });
 			key.shadow.camera.updateProjectionMatrix();
-			rim.position.set(l.size, l.size * 0.5, -l.size);
+			rim.position.set(l.size * 0.5, l.size * 1.0, l.size * 1.3);
+			accent.position.set(l.size * 1.3, l.size * 0.25, l.size * 0.2);
 			controls.update();
 		}
 
@@ -274,7 +320,7 @@
 				if (current) current.root.visible = false;
 				current = l;
 				l.root.visible = true;
-				labels = l.anchors.map((a) => ({ key: a.def.key, x: 0, y: 0, show: false, inside: !!a.def.inside }));
+				labels = l.anchors.map((a) => ({ key: a.def.key, x: 0, y: 0, show: false }));
 				frame(l);
 				ready = true;
 			};
@@ -310,17 +356,6 @@
 		function tick() {
 			raf = requestAnimationFrame(tick);
 			if (!visible || !current) return;
-			// The lid: up and nearly clear when open, down and solid when closed.
-			const target = open ? 1 : 0;
-			lift += (target - lift) * (still ? 1 : 0.12);
-			if (Math.abs(target - lift) < 0.001) lift = target;
-			if (current.lid) current.lid.position.y = current.lidY + lift * current.height * 1.15;
-			if (current.lidMaterial) {
-				const m = current.lidMaterial;
-				m.opacity = 1 - 0.78 * lift;
-				m.transparent = lift > 0.01;
-				m.depthWrite = lift < 0.5;
-			}
 			controls.update();
 			renderer.render(scene, camera);
 
@@ -333,7 +368,7 @@
 				if (!l) continue;
 				l.x = Math.round((p.x * 0.5 + 0.5) * w);
 				l.y = Math.round((-p.y * 0.5 + 0.5) * h);
-				l.show = p.z < 1 && (!l.inside || lift > 0.6);
+				l.show = p.z < 1;
 			}
 		}
 		select(active);
@@ -357,14 +392,13 @@
 				<button type="button" role="tab" aria-selected={active === i} class:on={active === i} onclick={() => choose(i)}>{c.name}</button>
 			{/each}
 		</div>
-		<button type="button" class:on={open} aria-pressed={open} onclick={() => (open = !open)}>{open ? t.lidOff : t.lidOn}</button>
 	</div>
 
 	<div class="scene" bind:this={host}>
 		<canvas bind:this={canvas} aria-label={t.items[active].alt}></canvas>
 		{#if ready}
 			{#each labels as l (l.key)}
-				<span class="label" class:inside={l.inside} class:show={l.show} style:left="{l.x}px" style:top="{l.y}px">
+				<span class="label" class:show={l.show} style:left="{l.x}px" style:top="{l.y}px">
 					{t.items[active].labels[l.key]}
 				</span>
 			{/each}
@@ -447,13 +481,6 @@
 		width: 1px;
 		height: 12px;
 		background: color-mix(in srgb, var(--accent) 70%, transparent);
-	}
-	.label.inside {
-		border-color: var(--line-2);
-		color: var(--muted);
-	}
-	.label.inside::after {
-		background: var(--line-2);
 	}
 	.foot {
 		display: grid;
