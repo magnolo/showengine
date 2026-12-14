@@ -5,7 +5,7 @@ page, built with SvelteKit and served by Vercel.
 
 ## Work on it
 
-Needs Node ≥ 22 and pnpm.
+Needs Node ≥ 22 and pnpm
 
 ```bash
 pnpm install
