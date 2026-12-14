@@ -175,6 +175,18 @@ export const de: Content = {
 					}
 				}
 			]
+		},
+		room: {
+			title: 'Was die Boxen mitbringen',
+			intro: 'Über die Show hinaus.',
+			items: [
+				{ name: 'Eigenes WLAN', text: 'Ein eigener Access Point. Kein Router, kein Internet.' },
+				{ name: 'Oder das Hausnetz', text: 'Ein Netz deiner Wahl, mit dem eigenen als Weg zurück.' },
+				{ name: 'Fernbedienung auf jedem Telefon', text: 'Eine Seite im Browser. Nichts zu installieren.' },
+				{ name: 'Blackout und Saallicht', text: 'Je ein Tipp, neben Helligkeit, Strobes und dem nächsten Look.' },
+				{ name: 'Controller gefunden', text: 'WLED-Controller tauchen von selbst auf, am Kabel und im WLAN.' },
+				{ name: 'Erholt sich von selbst', text: 'Nach einem Neustart macht die Show dort weiter, wo sie war.' }
+			]
 		}
 	},
 	open: {

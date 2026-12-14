@@ -173,6 +173,18 @@ export const en = {
 					} as Record<string, string>
 				}
 			]
+		},
+		room: {
+			title: 'What the boxes bring',
+			intro: 'Beyond the show itself.',
+			items: [
+				{ name: 'Its own Wi-Fi', text: 'An access point of its own. No router, no internet.' },
+				{ name: 'Or the house network', text: 'A network of your choice, with its own as the way back.' },
+				{ name: 'Remote on any phone', text: 'A page in the browser. Nothing to install.' },
+				{ name: 'Blackout and house lights', text: 'One tap each, next to brightness, strobes and the next look.' },
+				{ name: 'Controllers found', text: 'WLED controllers show up by themselves, on cable and Wi-Fi.' },
+				{ name: 'Recovers on its own', text: 'After a restart the show takes up where it was.' }
+			]
 		}
 	},
 	open: {

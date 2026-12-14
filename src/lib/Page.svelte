@@ -171,6 +171,21 @@ pnpm engine live --config show.json</code></pre>
 			</div>
 			<CaseViewer t={t.hardware.cases} />
 		</div>
+
+		<div class="room">
+			<div class="cases-head">
+				<h3>{t.hardware.room.title}</h3>
+				<p class="body">{t.hardware.room.intro}</p>
+			</div>
+			<ul class="grid">
+				{#each t.hardware.room.items as h (h.name)}
+					<li>
+						<h3>{h.name}</h3>
+						<p class="body">{h.text}</p>
+					</li>
+				{/each}
+			</ul>
+		</div>
 	</section>
 
 	<section id="open" class="block split">
@@ -617,6 +632,15 @@ pnpm engine live --config show.json</code></pre>
 		color: var(--muted);
 	}
 
+	.room {
+		display: grid;
+		gap: 28px;
+		margin-top: 72px;
+	}
+	.room .grid {
+		margin-top: 0;
+	}
+
 	@media (max-width: 980px) {
 		.steps,
 		.figures {
@@ -665,6 +689,9 @@ pnpm engine live --config show.json</code></pre>
 		}
 		.card {
 			padding: 22px;
+		}
+		.room {
+			margin-top: 48px;
 		}
 	}
 </style>
