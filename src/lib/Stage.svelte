@@ -29,6 +29,7 @@
 	let still = $state(false);
 
 	let audio: TrackAudio | undefined;
+	let TrackAudioClass: typeof TrackAudio | undefined;
 	// The track's time is the page clock plus this, unless the audio clock leads.
 	let offset = 4 * BAR_S - performance.now() / 1000;
 	const trackTime = () => (audio && sound ? audio.time() : performance.now() / 1000 + offset);
@@ -45,14 +46,18 @@
 			await old.close();
 			return;
 		}
-		const { TrackAudio } = await import('./sim/audio');
-		const next = new TrackAudio();
-		await next.start(trackTime());
+		// iOS Safari lets a page make sound only from inside the tap itself. So the code is fetched beforehand (see
+		// onMount) and the audio is made and started here without waiting for anything first.
+		const Loaded = TrackAudioClass ?? (await import('./sim/audio')).TrackAudio;
+		const next = new Loaded();
+		const started = next.start(trackTime());
 		audio = next;
 		sound = true;
+		await started;
 	}
 
 	onMount(() => {
+		void import('./sim/audio').then((m) => (TrackAudioClass = m.TrackAudio));
 		const ctx = crisp.getContext('2d')!;
 		const gctx = glow.getContext('2d')!;
 		// ?at=<bars> holds the sketch at one moment of the loop, for a screenshot or a social card.

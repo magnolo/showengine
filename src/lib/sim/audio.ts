@@ -29,7 +29,11 @@ export class TrackAudio {
 	private nextStep = 0;
 
 	constructor() {
-		const ctx = (this.ctx = new AudioContext({ latencyHint: 'interactive' }));
+		// On an iPhone the ring/silent switch mutes a page's Web Audio unless the page says it is playing media.
+		const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+		if (session) session.type = 'playback';
+		const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+		const ctx = (this.ctx = new Ctx({ latencyHint: 'interactive' }));
 		const comp = ctx.createDynamicsCompressor();
 		comp.threshold.value = -16;
 		comp.ratio.value = 3;
@@ -62,7 +66,9 @@ export class TrackAudio {
 
 	/** Starts sounding so that the track is at `trackTime` now. */
 	async start(trackTime: number): Promise<void> {
-		await this.ctx.resume();
+		// Asked for at once, inside the tap that led here, and not waited for: on iOS the answer can be late, and
+		// the clock simply stands still until the output runs.
+		void this.ctx.resume().catch(() => {});
 		const now = this.ctx.currentTime;
 		this.origin = now - trackTime;
 		this.nextStep = Math.floor(trackTime / STEP_S) + 1;
