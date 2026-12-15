@@ -11,6 +11,8 @@ export const de: Content = {
 			'Eine autonome, audioreaktive LED-Show-Engine. Sie hört auf den Master-Ausgang des DJs und fährt eine stimmige Lichtshow durch die ganze Nacht, auf unveränderten WLED-Controllern und ohne Operator.'
 	},
 	nav: {
+		menu: 'Menü',
+		close: 'Menü schließen',
 		top: 'GlitterMachine, nach oben',
 		sections: 'Abschnitte',
 		how: 'Funktionsweise',
@@ -208,6 +210,14 @@ export const de: Content = {
 			'Derselbe Eingang ergibt dieselbe Show, Byte für Byte.',
 			'Keine Allokation im Frame-Pfad.'
 		]
+	},
+	share: {
+		title: 'Teilen',
+		native: 'Teilen …',
+		copy: 'Link kopieren',
+		copied: 'Kopiert',
+		email: 'E-Mail',
+		via: 'diese Seite dort teilen, in neuem Tab'
 	},
 	footer: {
 		tagline: 'Eine autonome, audioreaktive LED-Show-Engine.',

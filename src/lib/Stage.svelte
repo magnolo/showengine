@@ -371,7 +371,6 @@
 			linear-gradient(160deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.015) 45%, rgb(255 255 255 / 0.025)),
 			color-mix(in srgb, var(--surface) 78%, transparent);
 		backdrop-filter: blur(20px) saturate(1.35);
-		-webkit-backdrop-filter: blur(20px) saturate(1.35);
 		box-shadow:
 			0 24px 60px -20px rgb(0 0 0 / 0.78),
 			0 0 44px -12px color-mix(in srgb, var(--led, var(--accent)) var(--led-k, 25%), transparent),

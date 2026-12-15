@@ -1,12 +1,61 @@
 <script lang="ts">
 	// The whole page, in the language it is given. The routes (/ and /de) only choose the content.
 	import CaseViewer from './CaseViewer.svelte';
+	import Menu from './Menu.svelte';
+	import Share from './Share.svelte';
 	import NightArc from './NightArc.svelte';
 	import Stage from './Stage.svelte';
 	import type { Content } from './content/en.ts';
 	import { site } from './site.ts';
+	import { onMount } from 'svelte';
 
 	let { t }: { t: Content } = $props();
+
+	const items = $derived([
+		{ href: '#how', id: 'how', label: t.nav.how },
+		{ href: '#night', id: 'night', label: t.nav.night },
+		{ href: '#measured', id: 'measured', label: t.nav.measured },
+		{ href: '#tempo', id: 'tempo', label: t.nav.tempo },
+		{ href: '#hardware', id: 'hardware', label: t.nav.hardware },
+		{ href: '#principles', id: 'principles', label: t.nav.state },
+		...(site.repoUrl ? [{ href: site.repoUrl, label: t.nav.source }] : [])
+	]);
+
+	// The menu marks the section that is in the middle of the window, and the bar tightens once the page has moved.
+	let current = $state('');
+	let scrolled = $state(false);
+	onMount(() => {
+		const io = new IntersectionObserver(
+			(entries) => {
+				for (const e of entries) if (e.isIntersecting) current = e.target.id;
+			},
+			{ rootMargin: '-45% 0px -50% 0px' }
+		);
+		for (const el of document.querySelectorAll('main section[id]')) io.observe(el);
+		const onScroll = () => (scrolled = scrollY > 24);
+		onScroll();
+		addEventListener('scroll', onScroll, { passive: true });
+		return () => {
+			io.disconnect();
+			removeEventListener('scroll', onScroll);
+		};
+	});
+
+	// What the page is about, for search engines. `<` is escaped so that no text can end the script element.
+	const jsonLd = $derived(
+		'<script type="application/ld+json">' +
+			JSON.stringify({
+				'@context': 'https://schema.org',
+				'@type': 'SoftwareApplication',
+				name: site.name,
+				description: t.meta.description,
+				applicationCategory: 'MultimediaApplication',
+				operatingSystem: 'Linux, macOS',
+				inLanguage: t.lang,
+				...(site.url ? { url: site.url + t.home, image: site.url + '/og.png' } : {})
+			}).replace(/</g, '\\u003c') +
+			'</' + 'script>'
+	);
 
 </script>
 
@@ -17,32 +66,72 @@
 	<meta property="og:title" content={t.meta.title} />
 	<meta property="og:description" content={t.meta.description} />
 	<meta property="og:locale" content={t.lang === 'de' ? 'de_DE' : 'en_GB'} />
+	<meta property="og:locale:alternate" content={t.lang === 'de' ? 'en_GB' : 'de_DE'} />
+	<meta property="og:site_name" content={site.name} />
+	<meta name="application-name" content={site.name} />
+	<meta name="apple-mobile-web-app-title" content={site.name} />
+	<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+	<meta itemprop="name" content={t.meta.title} />
+	<meta itemprop="description" content={t.meta.description} />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={t.meta.title} />
+	<meta name="twitter:description" content={t.meta.description} />
 	{#if site.url}
 		<link rel="canonical" href="{site.url}{t.home}" />
 		<meta property="og:url" content="{site.url}{t.home}" />
+		<meta property="og:image" content="{site.url}/og.png" />
+		<meta property="og:image:secure_url" content="{site.url}/og.png" />
+		<meta property="og:image:type" content="image/png" />
+		<meta itemprop="image" content="{site.url}/og.png" />
+		<meta name="twitter:image:alt" content={t.meta.title} />
+		<meta name="twitter:url" content="{site.url}{t.home}" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={t.meta.title} />
+		<meta name="twitter:image" content="{site.url}/og.png" />
 		<link rel="alternate" hreflang={t.lang} href="{site.url}{t.home}" />
 		<link rel="alternate" hreflang={t.other.lang} href="{site.url}{t.other.href}" />
+		<link rel="alternate" hreflang="x-default" href="{site.url}/" />
 	{/if}
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+	{@html jsonLd}
 </svelte:head>
 
-<header class="nav">
+<header class="nav" class:scrolled>
 	<a class="brand" href={t.home} aria-label={t.nav.top}>
 		<span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
 		{site.name}
 	</a>
-	<nav aria-label={t.nav.sections}>
-		<a href="#how">{t.nav.how}</a>
-		<a href="#night">{t.nav.night}</a>
-		<a href="#measured">{t.nav.measured}</a>
-		<a href="#tempo">{t.nav.tempo}</a>
-		<a href="#hardware">{t.nav.hardware}</a>
-		<a href="#principles">{t.nav.state}</a>
-		{#if site.repoUrl}<a href={site.repoUrl} rel="noreferrer">{t.nav.source}</a>{/if}
-	</nav>
-	<div class="tools">
-		<a class="tool" href={t.other.href} hreflang={t.other.lang} lang={t.other.lang} aria-label={t.other.aria}>{t.other.label}</a>
+	<!-- The two languages, each with its flag: the one being read is marked, the other is a link. -->
+	<div class="lang">
+		{#each ['en', 'de'] as code (code)}
+			{#snippet flag()}
+				<svg viewBox="0 0 20 20" aria-hidden="true">
+					<clipPath id="flag-{code}"><circle cx="10" cy="10" r="10" /></clipPath>
+					<g clip-path="url(#flag-{code})">
+						{#if code === 'de'}
+							<rect width="20" height="6.67" fill="#111" />
+							<rect y="6.67" width="20" height="6.67" fill="#d00" />
+							<rect y="13.33" width="20" height="6.67" fill="#fc0" />
+						{:else}
+							<rect width="20" height="20" fill="#012169" />
+							<path d="M0 0 20 20M20 0 0 20" stroke="#fff" stroke-width="4" />
+							<path d="M0 0 20 20M20 0 0 20" stroke="#c8102e" stroke-width="1.6" />
+							<path d="M10 0v20M0 10h20" stroke="#fff" stroke-width="6.4" />
+							<path d="M10 0v20M0 10h20" stroke="#c8102e" stroke-width="3.6" />
+						{/if}
+					</g>
+				</svg>
+			{/snippet}
+			{#if code === t.lang}
+				<span class="on" aria-current="true">{@render flag()}{code.toUpperCase()}</span>
+			{:else}
+				<a href={t.other.href} hreflang={code} lang={code} aria-label="{t.other.label}: {t.other.aria}">{@render flag()}{t.other.label}</a>
+			{/if}
+		{/each}
 	</div>
 </header>
+<Menu {items} {current} labels={{ open: t.nav.menu, close: t.nav.close, nav: t.nav.sections }} />
 
 <main>
 	<section class="hero">
@@ -217,6 +306,7 @@ pnpm engine live --config show.json</code></pre>
 </main>
 
 <footer>
+	<Share title={t.meta.title} path={t.home} t={t.share} />
 	<p>
 		<span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>{site.name}</span>
 		<span class="dim">{t.footer.tagline}</span>
@@ -230,20 +320,29 @@ pnpm engine live --config show.json</code></pre>
 
 <style>
 	/* Navigation */
+	/* The menu: a bar of glass that floats a little below the top edge, like the read-out in the hero. */
 	.nav {
 		position: fixed;
-		inset: 0 0 auto 0;
+		top: 12px;
 		z-index: 10;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 24px;
-		height: 60px;
-		padding: 0 max(24px, (100% - 1160px) / 2);
-		background: color-mix(in srgb, var(--bg) 72%, transparent);
-		backdrop-filter: blur(16px);
-		-webkit-backdrop-filter: blur(16px);
-		border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+		left: 50%;
+		width: min(1200px, 100% - 24px);
+		height: 56px;
+		padding: 0 64px 0 20px;
+		translate: -50% 0;
+		border: 1px solid rgb(255 255 255 / 0.09);
+		border-radius: 999px;
+		/* No fill of its own: the bar is the page behind it, blurred. */
+		background: transparent;
+		backdrop-filter: blur(18px);
+		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+		transition: border-color 0.3s var(--ease);
+	}
+	.nav.scrolled {
+		border-color: rgb(255 255 255 / 0.13);
 	}
 	.brand {
 		display: inline-flex;
@@ -278,61 +377,90 @@ pnpm engine live --config show.json</code></pre>
 	.mark i:nth-child(3) {
 		height: 18px;
 	}
-	.nav nav {
+	.lang {
 		display: flex;
-		gap: 26px;
-		font-size: 14.5px;
+		gap: 2px;
+		padding: 3px;
+		border: 1px solid rgb(255 255 255 / 0.09);
+		border-radius: 999px;
 	}
-	.nav nav a {
-		color: var(--muted);
-		text-decoration: none;
-		transition: color 0.18s var(--ease);
-	}
-	.nav nav a:hover {
-		color: var(--ink);
-	}
-	.nav nav {
-		margin-left: auto;
-	}
-	.tools {
-		display: flex;
-		align-items: center;
-		gap: 6px;
-	}
-	.tool {
+	.lang a,
+	.lang span {
 		display: inline-flex;
 		align-items: center;
-		justify-content: center;
-		min-width: 38px;
-		min-height: 38px;
-		height: 38px;
-		padding: 0 8px;
-		border: 1px solid transparent;
+		gap: 7px;
+		height: 32px;
+		padding: 0 11px 0 7px;
 		border-radius: 999px;
-		background: transparent;
 		color: var(--muted);
-		font-size: 13px;
+		font-size: 12.5px;
 		font-weight: 600;
-		letter-spacing: 0.02em;
+		letter-spacing: 0.03em;
 		text-decoration: none;
-		cursor: pointer;
 		transition:
 			color 0.18s var(--ease),
 			background 0.18s var(--ease);
 	}
-	.tool:hover {
+	.lang svg {
+		width: 18px;
+		height: 18px;
+		border-radius: 50%;
+		box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16);
+	}
+	.lang a svg {
+		opacity: 0.55;
+		filter: saturate(0.5);
+		transition:
+			opacity 0.18s var(--ease),
+			filter 0.18s var(--ease);
+	}
+	.lang a:hover {
 		color: var(--ink);
-		background: var(--surface-2);
+		background: rgb(255 255 255 / 0.06);
 	}
-	@media (max-width: 900px) {
-		.nav nav {
-			display: none;
-		}
-		.tools {
-			margin-left: auto;
+	.lang a:hover svg {
+		opacity: 1;
+		filter: none;
+	}
+	.lang .on {
+		color: var(--ink);
+		background: rgb(255 255 255 / 0.1);
+	}
+	/* On a phone the flags alone, so that the name keeps its room. */
+	@media (max-width: 480px) {
+		.lang a,
+		.lang span {
+			gap: 0;
+			padding: 0 7px;
+			font-size: 0;
 		}
 	}
-
+	/* The mark moves like a level meter while the pointer is on the name. */
+	@media (prefers-reduced-motion: no-preference) {
+		.brand:hover .mark i {
+			animation: meter 0.9s var(--ease) infinite alternate;
+		}
+		.brand:hover .mark i:nth-child(2) {
+			animation-delay: -0.3s;
+		}
+		.brand:hover .mark i:nth-child(3) {
+			animation-delay: -0.6s;
+		}
+		.brand:hover .mark i:nth-child(4) {
+			animation-delay: -0.15s;
+		}
+		.brand:hover .mark i:nth-child(5) {
+			animation-delay: -0.45s;
+		}
+	}
+	@keyframes meter {
+		from {
+			scale: 1 0.45;
+		}
+		to {
+			scale: 1 1.25;
+		}
+	}
 	/* Hero */
 	.hero {
 		position: relative;
@@ -374,10 +502,33 @@ pnpm engine live --config show.json</code></pre>
 	}
 
 	/* Sections */
+	/* Each section starts under a line across the page with a short stroke of the accent, and its label carries
+	   the section's number, so that it is plain where one part ends and the next begins. */
+	main {
+		counter-reset: section;
+	}
 	.block {
+		position: relative;
 		width: var(--page);
-		margin: 0 auto;
-		padding: clamp(72px, 11vw, 150px) 0 0;
+		margin: clamp(64px, 9vw, 120px) auto 0;
+		padding: clamp(44px, 6vw, 76px) 0 0;
+		border-top: 1px solid var(--line);
+		counter-increment: section;
+	}
+	.block::before {
+		content: '';
+		position: absolute;
+		top: -1px;
+		left: 0;
+		width: 56px;
+		height: 1px;
+		background: var(--accent);
+	}
+	.block .eyebrow::before {
+		content: counter(section, decimal-leading-zero) ' / ';
+		color: var(--muted);
+		font-family: var(--mono);
+		font-size: 0.92em;
 	}
 	.head {
 		max-width: 760px;
@@ -622,7 +773,7 @@ pnpm engine live --config show.json</code></pre>
 		gap: 10px;
 		font-size: 14px;
 	}
-	footer p:first-child {
+	footer p:first-of-type {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;

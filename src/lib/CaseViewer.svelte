@@ -548,7 +548,6 @@
 		border-radius: 999px;
 		background: color-mix(in srgb, var(--bg) 88%, transparent);
 		backdrop-filter: blur(6px);
-		-webkit-backdrop-filter: blur(6px);
 		color: var(--ink);
 		font-size: 12.5px;
 		line-height: 1.3;

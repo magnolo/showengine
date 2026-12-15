@@ -9,6 +9,8 @@ export const en = {
 			'An autonomous audio-reactive LED show engine. It listens to the DJ’s master output and runs a coherent light show for a whole night on stock WLED controllers, without an operator.'
 	},
 	nav: {
+		menu: 'Menu',
+		close: 'Close the menu',
 		top: 'GlitterMachine, to the top',
 		sections: 'Sections',
 		how: 'How it works',
@@ -206,6 +208,14 @@ export const en = {
 			'The same input gives the same show, byte for byte.',
 			'No allocation in the frame path.'
 		]
+	},
+	share: {
+		title: 'Share',
+		native: 'Share …',
+		copy: 'Copy link',
+		copied: 'Copied',
+		email: 'E-mail',
+		via: 'share this page there, in a new tab'
 	},
 	footer: {
 		tagline: 'An autonomous audio-reactive LED show engine.',

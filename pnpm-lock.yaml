@@ -23,6 +23,9 @@ importers:
       '@types/three':
         specifier: ^0.187.0
         version: 0.187.0
+      simple-icons:
+        specifier: ^16.41.0
+        version: 16.41.0
       svelte:
         specifier: ^5.57.3
         version: 5.61.0
@@ -552,6 +555,10 @@ packages:
     engines: {node: '>=10'}
     hasBin: true
 
+  simple-icons@16.41.0:
+    resolution: {integrity: sha512-29nOUWjDlGmcPn2IOPbYRsvDDPnQgtI3WHv2Fm/BD4eVe8rtdf+h07v4rAEco0B/jx9H3vsFjPbKZzrbzs/xbQ==}
+    engines: {node: '>=0.12.18'}
+
   sirv@3.0.2:
     resolution: {integrity: sha512-2wcC/oGxHis/BoHkkPwldgiPSYcpZK3JU28WoMVv55yHJgcZ8rlXvuG9iZggz+sU1d4bRgIGASwyWqjxu3FM0g==}
     engines: {node: '>=18'}
@@ -1069,6 +1076,8 @@ snapshots:
       mri: 1.2.0
 
   semver@7.8.6: {}
+
+  simple-icons@16.41.0: {}
 
   sirv@3.0.2:
     dependencies:
