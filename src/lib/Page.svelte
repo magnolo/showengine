@@ -52,6 +52,8 @@
 				applicationCategory: 'MultimediaApplication',
 				operatingSystem: 'Linux, macOS',
 				inLanguage: t.lang,
+				featureList: [...t.how.steps.flatMap((s) => s.list), ...t.hardware.room.items.map((i) => i.name)],
+				license: 'https://www.mozilla.org/MPL/2.0/',
 				...(site.url ? { url: site.url + t.home, image: site.url + '/og.png' } : {})
 			}).replace(/</g, '\\u003c') +
 			'</' + 'script>'
@@ -93,6 +95,8 @@
 		<link rel="alternate" hreflang={t.other.lang} href="{site.url}{t.other.href}" />
 		<link rel="alternate" hreflang="x-default" href="{site.url}/" />
 	{/if}
+	<link rel="alternate" type="text/markdown" href={t.lang === 'de' ? '/de/llms-full.txt' : '/llms-full.txt'} title="Markdown" />
+	<link rel="help" type="text/plain" href="/llms.txt" title="llms.txt" />
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 	{@html jsonLd}
 </svelte:head>
