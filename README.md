@@ -1,6 +1,6 @@
 # showengine-site
 
-The presentation website for GlitterEngine (the [showengine](../showengine) repository), the autonomous audio-reactive LED show engine. One static
+The presentation website for GlitterMachine (the [showengine](../showengine) repository), the autonomous audio-reactive LED show engine. One static
 page, built with SvelteKit and served by Vercel.
 
 ## Work on it

@@ -57,7 +57,7 @@
 	];
 
 	/** The name on the hardware; each case carries its own model name beneath it. */
-	const BRAND = 'GlitterBox';
+	const BRAND = 'GlitterMachine';
 
 	let host: HTMLDivElement;
 	let canvas: HTMLCanvasElement;

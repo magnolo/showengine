@@ -6,12 +6,12 @@ export const de: Content = {
 	home: '/de',
 	other: { lang: 'en', href: '/', label: 'EN', aria: 'English' },
 	meta: {
-		title: 'GlitterEngine – eine Lichtshow, die zuhört',
+		title: 'GlitterMachine – eine Lichtshow, die zuhört',
 		description:
 			'Eine autonome, audioreaktive LED-Show-Engine. Sie hört auf den Master-Ausgang des DJs und fährt eine stimmige Lichtshow durch die ganze Nacht, auf unveränderten WLED-Controllern und ohne Operator.'
 	},
 	nav: {
-		top: 'GlitterEngine, nach oben',
+		top: 'GlitterMachine, nach oben',
 		sections: 'Abschnitte',
 		how: 'Funktionsweise',
 		night: 'Die Nacht',
@@ -24,7 +24,7 @@ export const de: Content = {
 	hero: {
 		eyebrow: 'Autonome LED-Show-Engine',
 		h1: 'Eine Lichtshow, die zuhört.',
-		sub: 'GlitterEngine hört auf den Master-Ausgang des DJs und fährt eine stimmige Lichtshow durch die ganze Nacht – auf adressierbaren LEDs an unveränderten WLED-Controllern. Ohne Operator.',
+		sub: 'GlitterMachine hört auf den Master-Ausgang des DJs und fährt eine stimmige Lichtshow durch die ganze Nacht – auf adressierbaren LEDs an unveränderten WLED-Controllern. Ohne Operator.',
 		cta: 'So funktioniert es',
 		cta2: 'Zur Hardware'
 	},
@@ -48,7 +48,7 @@ export const de: Content = {
 		eyebrow: 'Funktionsweise',
 		h2: 'Sie hört, sie entscheidet, sie zeigt.',
 		intro:
-			'Die meiste audioreaktive Beleuchtung macht aus Lautstärke Helligkeit. Das ist eine Minute lang aufregend und eine Nacht lang ermüdend. GlitterEngine hält die drei Aufgaben auseinander – damit das, was sie zeigt, eine Entscheidung ist und kein Reflex.',
+			'Die meiste audioreaktive Beleuchtung macht aus Lautstärke Helligkeit. Das ist eine Minute lang aufregend und eine Nacht lang ermüdend. GlitterMachine hält die drei Aufgaben auseinander – damit das, was sie zeigt, eine Entscheidung ist und kein Reflex.',
 		steps: [
 			{
 				n: '01',
@@ -130,7 +130,7 @@ export const de: Content = {
 	hardware: {
 		eyebrow: 'Hardware',
 		h2: 'Gebaut für das, was schon da ist.',
-		intro: 'Keine eigene Firmware, keine besonderen Leuchten. Was WLED ansteuert, kann GlitterEngine beleuchten.',
+		intro: 'Keine eigene Firmware, keine besonderen Leuchten. Was WLED ansteuert, kann GlitterMachine beleuchten.',
 		items: [
 			{ name: 'Controller', text: 'WLED von der Stange, unverändert. Per mDNS im Netz gefunden, über DDP angesteuert, im Betrieb überwacht.' },
 			{ name: 'LEDs', text: 'Jeder adressierbare Streifen, den die Controller ansteuern – als Linien im Raum platziert, mit benannten Feldern, die die Looks nutzen.' },
@@ -211,6 +211,6 @@ export const de: Content = {
 	},
 	footer: {
 		tagline: 'Eine autonome, audioreaktive LED-Show-Engine.',
-		marks: 'WLED, Ableton Link, Pro DJ Link, xLights und Pixelblaze gehören ihren jeweiligen Inhabern; GlitterEngine steht in keiner Verbindung zu ihnen.'
+		marks: 'WLED, Ableton Link, Pro DJ Link, xLights und Pixelblaze gehören ihren jeweiligen Inhabern; GlitterMachine steht in keiner Verbindung zu ihnen.'
 	}
 };

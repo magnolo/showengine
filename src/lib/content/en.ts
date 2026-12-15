@@ -4,12 +4,12 @@ export const en = {
 	home: '/',
 	other: { lang: 'de', href: '/de', label: 'DE', aria: 'Deutsch' },
 	meta: {
-		title: 'GlitterEngine – a light show that listens',
+		title: 'GlitterMachine – a light show that listens',
 		description:
 			'An autonomous audio-reactive LED show engine. It listens to the DJ’s master output and runs a coherent light show for a whole night on stock WLED controllers, without an operator.'
 	},
 	nav: {
-		top: 'GlitterEngine, to the top',
+		top: 'GlitterMachine, to the top',
 		sections: 'Sections',
 		how: 'How it works',
 		night: 'The night',
@@ -22,7 +22,7 @@ export const en = {
 	hero: {
 		eyebrow: 'Autonomous LED show engine',
 		h1: 'A light show that listens.',
-		sub: 'GlitterEngine listens to the DJ’s master output and runs a coherent light show for a whole night, on addressable LEDs behind stock WLED controllers. Without an operator.',
+		sub: 'GlitterMachine listens to the DJ’s master output and runs a coherent light show for a whole night, on addressable LEDs behind stock WLED controllers. Without an operator.',
 		cta: 'How it works',
 		cta2: 'See the hardware'
 	},
@@ -46,7 +46,7 @@ export const en = {
 		eyebrow: 'How it works',
 		h2: 'It hears, it decides, it shows.',
 		intro:
-			'Most audio-reactive lighting turns loudness into brightness. That is exciting for a minute and tiring for a night. GlitterEngine keeps the three jobs apart, so that what it shows is a decision and not a reflex.',
+			'Most audio-reactive lighting turns loudness into brightness. That is exciting for a minute and tiring for a night. GlitterMachine keeps the three jobs apart, so that what it shows is a decision and not a reflex.',
 		steps: [
 			{
 				n: '01',
@@ -128,7 +128,7 @@ export const en = {
 	hardware: {
 		eyebrow: 'Hardware',
 		h2: 'Built for the gear that is already there.',
-		intro: 'No custom firmware and no special fixtures. If WLED drives it, GlitterEngine can light it.',
+		intro: 'No custom firmware and no special fixtures. If WLED drives it, GlitterMachine can light it.',
 		items: [
 			{ name: 'Controllers', text: 'Stock WLED, unmodified. Found on the network by mDNS, driven over DDP, watched for health.' },
 			{ name: 'LEDs', text: 'Whatever addressable strip the controllers drive, placed in the room as lines, with named fields the looks use.' },
@@ -209,7 +209,7 @@ export const en = {
 	},
 	footer: {
 		tagline: 'An autonomous audio-reactive LED show engine.',
-		marks: 'WLED, Ableton Link, Pro DJ Link, xLights and Pixelblaze belong to their owners; GlitterEngine is not affiliated with them.'
+		marks: 'WLED, Ableton Link, Pro DJ Link, xLights and Pixelblaze belong to their owners; GlitterMachine is not affiliated with them.'
 	}
 };
 
