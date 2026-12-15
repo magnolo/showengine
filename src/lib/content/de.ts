@@ -116,9 +116,9 @@ export const de: Content = {
 	},
 	tempo: {
 		eyebrow: 'Tempo',
-		h2: 'Die eigenen Ohren oder die Uhr der DJ-Kanzel.',
+		h2: 'Die eigenen Ohren oder die Uhr der Booth.',
 		intro:
-			'Die Engine findet den Beat in dem, was sie hört. Wo die Kanzel das Tempo schon kennt, kann sie es stattdessen von dort nehmen, über Ableton Link oder Pro DJ Link. Sie folgt und führt nie.',
+			'Die Engine findet den Beat in dem, was sie hört. Wo die Booth das Tempo schon kennt, kann sie es stattdessen von dort nehmen, über Ableton Link oder Pro DJ Link. Sie folgt und führt nie.',
 		intro2:
 			'So oder so bleiben ihre eigenen Ohren an: Energie, Breaks, Builds und Drops sind immer das, was die Engine hört, nicht das, was ein Deck meldet. Die Quelle wird im Setup gewählt und lässt sich bei laufender Show wechseln.',
 		sources: [
