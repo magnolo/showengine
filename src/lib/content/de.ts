@@ -64,7 +64,7 @@ export const de: Content = {
 				n: '02',
 				verb: 'Entscheidet',
 				title: 'Ein Regisseur mit Gedächtnis',
-				body: 'Ein Regisseur wählt aus einem Katalog von 62 Looks und Effekten: nach Energie, nach Tempo, nach dem Plan für die Nacht und danach, was er schon gezeigt hat. Jede Entscheidung wird mit ihrem Grund protokolliert.',
+				body: 'Ein Regisseur wählt aus einem Katalog von 90 Looks und Effekten: nach Energie, nach Tempo, nach dem Plan für die Nacht und danach, was er schon gezeigt hat. Jede Entscheidung wird mit ihrem Grund protokolliert.',
 				list: ['Cooldowns und Verweildauern', 'Variationen und Übergänge', 'Ein Plan für die Nacht', 'Ein Seed: dieselbe Nacht zweimal']
 			},
 			{
@@ -96,7 +96,7 @@ export const de: Content = {
 		intro:
 			'Die Engine trennt streng zwischen dem, was sie weiß, und dem, was sie schätzt. Diese Seite auch: Jede Zahl unten stammt aus einem Lauf und sagt, worauf.',
 		items: [
-			{ figure: '62', unit: 'Looks', text: 'Looks und Effekte im Katalog, jeder darauf geprüft, ob er auf die Musik antwortet.', where: 'im Katalog gezählt' },
+			{ figure: '90', unit: 'Looks', text: 'Looks und Effekte im Katalog, jeder darauf geprüft, ob er auf die Musik antwortet.', where: 'im Katalog gezählt' },
 			{ figure: '164×', unit: 'Echtzeit', text: 'Ein Track von 7:10 offline in 2,6 Sekunden analysiert. Eine Nacht von sechs Stunden simuliert in Minuten.', where: 'auf einem Laptop gemessen' },
 			{ figure: '60', unit: 'fps', text: 'Gehalten auf einem Einplatinencomputer mit 1.140 LEDs und laufendem Regisseur, über fünf Minuten.', where: 'auf einem Einplatinencomputer gemessen' },
 			{ figure: '38', unit: 'µs', text: 'Für eine FFT mit 2.048 Punkten, bei zwei Bytes Allokation: 0,4 % eines Kerns bei hundert Hops pro Sekunde.', where: 'auf einem Laptop gemessen' }

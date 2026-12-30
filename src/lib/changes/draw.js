@@ -49,7 +49,7 @@ const LOOKS = [
   ['One strip', 'A single strip hands the light to its neighbour on every beat.', (x, y, b) => { const i = Math.round(x * 15), n = Math.floor(b), f = fract(b); return [i === n % 16 ? 1 : i === (n + 15) % 16 ? Math.pow(1 - f, 2) * .7 : 0, .33] }],
   ['Few strips', 'A quarter of the strips, others every bar.', (x, y, b) => { const i = Math.round(x * 15), n = Math.floor(b / 4); return [(i * 5 + n * 3) % 4 === 0 ? .35 + .65 * Math.pow(1 - fract(b), 2) : 0, .55] }],
   ['One colour', 'The whole room in one colour, a new one every eight bars.', (x, y, b) => [.55 + .12 * Math.sin(b * .4), fract(Math.floor(b / 32) * .27 + .02)]],
-  ['Two colours', 'Left and right. The border slides over sixteen bars.', (x, y, b) => [.45 + .4 * Math.pow(1 - fract(b), 2), x < .5 + .35 * Math.sin(b * 6.28 / 64) ? .9 : .52]],
+  ['Laser', 'Short bolts shoot through the strips on every beat, each strip its own.', (x, y, b) => { const i = Math.round(x * 15), n = Math.floor(b), f = fract(b), r = (k) => hash(i * 7.3 + n * 3.1 + k), d = .1 + .3 * r(1) + .25 + f * (1.2 + r(2)) - (1 - y); return [r(3) < .6 && d > 0 && d < .25 ? (1.2 - 3 * d) * Math.exp(-f / .35) : .02, .85 + .15 * r(4)] }],
   ['Curtain', 'Opens from the middle over four bars and closes again.', (x, y, b) => { const o = .5 - .5 * Math.cos(b * 6.28 / 32); return [Math.abs(x - .5) * 2 < o ? .7 + .3 * Math.pow(1 - fract(b), 2) : .04, .06] }],
   ['Equalizer', 'A bar on each strip from the bottom up. Bass left, treble right.', (x, y, b) => { const f = fract(b), hit = x < .3 ? Math.pow(1 - f, 1.5) : x < .65 ? .5 + .4 * Math.sin(b * 2 + x * 20) : Math.pow(1 - fract(b * 2 + .5), 2); return [1 - y < .12 + .75 * hit * (.7 + .3 * hash(Math.round(x * 15))) ? .9 : .03, .36 - .33 * (1 - y)] }],
 ]

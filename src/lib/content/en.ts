@@ -62,7 +62,7 @@ export const en = {
 				n: '02',
 				verb: 'Decides',
 				title: 'A director with a memory',
-				body: 'A director chooses from a catalogue of 62 looks and effects by energy, by tempo, by the plan for the night and by what it has already shown. Every decision is logged with its reason.',
+				body: 'A director chooses from a catalogue of 90 looks and effects by energy, by tempo, by the plan for the night and by what it has already shown. Every decision is logged with its reason.',
 				list: ['Cooldowns and dwell times', 'Variations and transitions', 'A plan for the night', 'A seed: the same night twice']
 			},
 			{
@@ -94,7 +94,7 @@ export const en = {
 		intro:
 			'The engine is strict about the difference between what it knows and what it guesses. So is this page: each figure below comes from a run, and says on what.',
 		items: [
-			{ figure: '62', unit: 'looks', text: 'Looks and effects in the catalogue, each checked for whether it answers the music.', where: 'counted in the catalogue' },
+			{ figure: '90', unit: 'looks', text: 'Looks and effects in the catalogue, each checked for whether it answers the music.', where: 'counted in the catalogue' },
 			{ figure: '164×', unit: 'real time', text: 'A track of 7:10 analysed offline in 2.6 seconds. A six-hour night simulates in minutes.', where: 'measured on a laptop' },
 			{ figure: '60', unit: 'fps', text: 'Held on a single-board computer with 1,140 LEDs and the director running, over five minutes.', where: 'measured on a single-board computer' },
 			{ figure: '38', unit: 'µs', text: 'For one 2,048-point FFT, with two bytes allocated: 0.4 % of a core at a hundred hops a second.', where: 'measured on a laptop' }
