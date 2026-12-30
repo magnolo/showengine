@@ -22,6 +22,7 @@ src/lib/site.ts          the name, and the links that are not set yet (domain, s
 src/lib/content/         every word of the page: en.ts and de.ts, the same shape
 src/lib/Page.svelte      the page: every section, and the language link
 src/routes/              / is English, /de is German; hooks.server.ts sets <html lang>
+src/routes/changes/      /changes, what changed in the engine; its text comes from showengine, see below
 src/lib/Stage.svelte     the hero: six LED strips on a canvas, and the read-out beside the headline
 src/lib/Backdrop.svelte  the background: a field of pixels with a ring on every kick
 src/lib/sim/             what the hero plays: a synthetic 128 BPM loop (track.ts), six looks and their schedule
@@ -40,6 +41,13 @@ A text is changed in both `en.ts` and `de.ts`; the type of `de` is `en`'s, so a 
 
 Every figure on the page comes from showengine's `README.md`, `docs/roadmap.md` or `docs/measurements.md`. When one
 of them changes there, change it here; do not add a number that has no row there.
+
+## The page of changes
+
+`/changes` is showengine's `docs/changes-audit-2026-12.html`, in English only. Change it there, then run
+`node tools/site-changes.mjs` there: it writes `content.html`, `changes.css` and `version.ts` in `src/lib/changes/`. The moving
+sketches (`draw.js`) were carried over by hand. The page is public, so the tool leaves parts of the original out: do not
+copy the file over by hand.
 
 ## The case models
 

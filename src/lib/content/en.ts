@@ -19,6 +19,7 @@ export const en = {
 		tempo: 'Tempo',
 		hardware: 'Hardware',
 		state: 'Principles',
+		changes: 'What changed',
 		source: 'Source'
 	},
 	hero: {

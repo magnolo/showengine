@@ -18,6 +18,7 @@
 		{ href: '#tempo', id: 'tempo', label: t.nav.tempo },
 		{ href: '#hardware', id: 'hardware', label: t.nav.hardware },
 		{ href: '#principles', id: 'principles', label: t.nav.state },
+		{ href: '/changes', label: t.nav.changes },
 		...(site.repoUrl ? [{ href: site.repoUrl, label: t.nav.source }] : [])
 	]);
 
@@ -318,7 +319,7 @@ pnpm engine live --config show.json</code></pre>
 	<p class="dim">
 		{#if site.contactEmail}<a href="mailto:{site.contactEmail}">{site.contactEmail}</a> · {/if}
 		{#if site.repoUrl}<a href={site.repoUrl} rel="noreferrer">{t.nav.source}</a> · {/if}
-		{t.footer.marks}
+		<a href="/changes" hreflang="en">{t.nav.changes}</a> · {t.footer.marks}
 	</p>
 </footer>
 

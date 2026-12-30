@@ -21,6 +21,7 @@ export const de: Content = {
 		tempo: 'Tempo',
 		hardware: 'Hardware',
 		state: 'Prinzipien',
+		changes: 'Neuerungen (Englisch)',
 		source: 'Quellcode'
 	},
 	hero: {

@@ -1,0 +1,563 @@
+<section class="hero">
+  <div class="stage" id="stage" aria-hidden="true"><canvas class="glow"></canvas><canvas class="crisp"></canvas></div>
+  <div class="content">
+    <aside class="hud" id="hud" aria-label="A sketch of what the engine hears and decides">
+      <div class="row"><span class="key">hears</span><span class="mono">128.0 BPM</span><span class="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tag" id="sec">build</span><span class="meter" aria-hidden="true"><i id="en"></i></span></div>
+      <div class="row"><span class="key">decides</span><span class="mono look" id="look">riser</span><span class="reason" id="why">the break turned noisy: a build</span></div>
+      <p class="note-line">A sketch in your browser, not the engine.</p>
+    </aside>
+    <div>
+      <p class="eyebrow">Branch audit-2026-12, 23 to 30 December 2026</p>
+      <h1>What changed.</h1>
+      <p class="sub">The show engine was checked from the sound input to the LEDs. It hears drops, builds and kicks better, its light is calmer, it has ten new looks, and it is much harder to knock over.</p>
+      <div class="cta"><a class="button primary" href="#glance">See the results</a><a class="button" href="#how">How it hears</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="glance" class="block" data-nav="At a glance">
+  <div class="head"><p class="eyebrow">At a glance</p><h2>34 commits, four results.</h2>
+  <p class="intro">Changes to how the engine hears and decides stayed only if they measured better. What did not help was taken out again and is listed below.</p></div>
+  <ul class="figures">
+    <li class="card"><p class="figure">69 %<span>of real drops now get a flash</span></p><p class="body">It was 43 %. Half of the flashes come within 0.13 s, before it was 0.40 s.</p><p class="where mono">12 sets, 9.9 hours, against the stems</p></li>
+    <li class="card"><p class="figure">63 %<span>of drops now get a riser</span></p><p class="body">It was 27 %. Risers that end in a drop went from 29 to 62 %.</p><p class="where mono">12 sets, 9.9 hours, against the stems</p></li>
+    <li class="card"><p class="figure">3<span>flashes a second at most</span></p><p class="body">It was 8, and only for the average of the room. Now each output is limited too.</p><p class="where mono">default and nine room files</p></li>
+    <li class="card"><p class="figure">10<span>new looks</span></p><p class="body">Four larger ones and six simple ones. Harsh looks are calmer.</p><p class="where mono">measured in nine rooms</p></li>
+  </ul>
+</section>
+
+<section id="how" class="block" data-nav="How it hears">
+  <div class="head"><p class="eyebrow">How it hears</p><h2>From sound to light.</h2>
+  <p class="intro">The sound is read 100 times a second. <strong>The yellow path is how a drop is found:</strong> from the bass alone, when it was away for about three seconds and comes back at once.</p></div>
+  <figure class="flow"><div class="flow-scroll" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on a small screen"><svg viewBox="30 115 1560 1290" role="img" aria-label="Sound is split into bands, measured, turned into tempo, hits, energy, melody and the place in the track, and handed to the director and the looks. A drop is found from the bass level alone." font-family="inherit"><defs>
+<marker id="flow-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#77777e"/></marker>
+<marker id="flow-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker>
+</defs><rect x="40" y="125" width="270" height="150" rx="10" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="58" y="157" font-size="20" fill="var(--ink)" font-weight="650" text-anchor="start">1  Sound in</text>
+<text x="58" y="184" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">Every 10 ms, a new piece</text>
+<line x1="60" x2="60" y1="220.9" y2="253.1" stroke="#77777e" stroke-width="1.3"/>
+<line x1="62" x2="62" y1="223.8" y2="250.2" stroke="#77777e" stroke-width="1.3"/>
+<line x1="64" x2="64" y1="221.6" y2="252.4" stroke="#77777e" stroke-width="1.3"/>
+<line x1="66" x2="66" y1="225.2" y2="248.8" stroke="#77777e" stroke-width="1.3"/>
+<line x1="68" x2="68" y1="226.9" y2="247.1" stroke="#77777e" stroke-width="1.3"/>
+<line x1="70" x2="70" y1="224.6" y2="249.4" stroke="#77777e" stroke-width="1.3"/>
+<line x1="72" x2="72" y1="221.2" y2="252.8" stroke="#77777e" stroke-width="1.3"/>
+<line x1="74" x2="74" y1="223.1" y2="250.9" stroke="#77777e" stroke-width="1.3"/>
+<line x1="76" x2="76" y1="224.2" y2="249.8" stroke="#77777e" stroke-width="1.3"/>
+<line x1="78" x2="78" y1="228.6" y2="245.4" stroke="#77777e" stroke-width="1.3"/>
+<line x1="80" x2="80" y1="227.1" y2="246.9" stroke="#77777e" stroke-width="1.3"/>
+<line x1="82" x2="82" y1="229.2" y2="244.8" stroke="#77777e" stroke-width="1.3"/>
+<line x1="84" x2="84" y1="230.2" y2="243.8" stroke="#77777e" stroke-width="1.3"/>
+<line x1="86" x2="86" y1="230.9" y2="243.1" stroke="#77777e" stroke-width="1.3"/>
+<line x1="88" x2="88" y1="230.6" y2="243.4" stroke="#77777e" stroke-width="1.3"/>
+<line x1="90" x2="90" y1="227.2" y2="246.8" stroke="#77777e" stroke-width="1.3"/>
+<line x1="92" x2="92" y1="228.0" y2="246.0" stroke="#77777e" stroke-width="1.3"/>
+<line x1="94" x2="94" y1="228.5" y2="245.5" stroke="#77777e" stroke-width="1.3"/>
+<line x1="96" x2="96" y1="228.8" y2="245.2" stroke="#77777e" stroke-width="1.3"/>
+<line x1="98" x2="98" y1="231.7" y2="242.3" stroke="#77777e" stroke-width="1.3"/>
+<line x1="100" x2="100" y1="231.4" y2="242.6" stroke="#77777e" stroke-width="1.3"/>
+<line x1="102" x2="102" y1="230.2" y2="243.8" stroke="#77777e" stroke-width="1.3"/>
+<line x1="104" x2="104" y1="229.9" y2="244.1" stroke="#77777e" stroke-width="1.3"/>
+<line x1="106" x2="106" y1="229.6" y2="244.4" stroke="#77777e" stroke-width="1.3"/>
+<line x1="108" x2="108" y1="229.6" y2="244.4" stroke="#77777e" stroke-width="1.3"/>
+<line x1="110" x2="110" y1="232.8" y2="241.2" stroke="#77777e" stroke-width="1.3"/>
+<line x1="112" x2="112" y1="230.9" y2="243.1" stroke="#77777e" stroke-width="1.3"/>
+<line x1="114" x2="114" y1="230.8" y2="243.2" stroke="#77777e" stroke-width="1.3"/>
+<line x1="116" x2="116" y1="231.5" y2="242.5" stroke="#77777e" stroke-width="1.3"/>
+<line x1="118" x2="118" y1="232.7" y2="241.3" stroke="#77777e" stroke-width="1.3"/>
+<line x1="120" x2="120" y1="217.8" y2="256.2" stroke="#77777e" stroke-width="1.3"/>
+<line x1="122" x2="122" y1="224.0" y2="250.0" stroke="#77777e" stroke-width="1.3"/>
+<line x1="124" x2="124" y1="215.6" y2="258.4" stroke="#77777e" stroke-width="1.3"/>
+<line x1="126" x2="126" y1="217.9" y2="256.1" stroke="#77777e" stroke-width="1.3"/>
+<line x1="128" x2="128" y1="222.3" y2="251.7" stroke="#77777e" stroke-width="1.3"/>
+<line x1="130" x2="130" y1="225.5" y2="248.5" stroke="#77777e" stroke-width="1.3"/>
+<line x1="132" x2="132" y1="221.2" y2="252.8" stroke="#77777e" stroke-width="1.3"/>
+<line x1="134" x2="134" y1="224.8" y2="249.2" stroke="#77777e" stroke-width="1.3"/>
+<line x1="136" x2="136" y1="223.3" y2="250.7" stroke="#77777e" stroke-width="1.3"/>
+<line x1="138" x2="138" y1="224.4" y2="249.6" stroke="#77777e" stroke-width="1.3"/>
+<line x1="140" x2="140" y1="227.3" y2="246.7" stroke="#77777e" stroke-width="1.3"/>
+<line x1="142" x2="142" y1="228.3" y2="245.7" stroke="#77777e" stroke-width="1.3"/>
+<line x1="144" x2="144" y1="227.7" y2="246.3" stroke="#77777e" stroke-width="1.3"/>
+<line x1="146" x2="146" y1="229.1" y2="244.9" stroke="#77777e" stroke-width="1.3"/>
+<line x1="148" x2="148" y1="230.8" y2="243.2" stroke="#77777e" stroke-width="1.3"/>
+<line x1="150" x2="150" y1="230.4" y2="243.6" stroke="#77777e" stroke-width="1.3"/>
+<line x1="152" x2="152" y1="228.1" y2="245.9" stroke="#77777e" stroke-width="1.3"/>
+<line x1="154" x2="154" y1="232.1" y2="241.9" stroke="#77777e" stroke-width="1.3"/>
+<line x1="156" x2="156" y1="232.2" y2="241.8" stroke="#77777e" stroke-width="1.3"/>
+<line x1="158" x2="158" y1="229.8" y2="244.2" stroke="#77777e" stroke-width="1.3"/>
+<line x1="160" x2="160" y1="231.5" y2="242.5" stroke="#77777e" stroke-width="1.3"/>
+<line x1="162" x2="162" y1="230.6" y2="243.4" stroke="#77777e" stroke-width="1.3"/>
+<line x1="164" x2="164" y1="231.0" y2="243.0" stroke="#77777e" stroke-width="1.3"/>
+<line x1="166" x2="166" y1="231.6" y2="242.4" stroke="#77777e" stroke-width="1.3"/>
+<line x1="168" x2="168" y1="229.2" y2="244.8" stroke="#77777e" stroke-width="1.3"/>
+<line x1="170" x2="170" y1="232.4" y2="241.6" stroke="#77777e" stroke-width="1.3"/>
+<line x1="172" x2="172" y1="231.6" y2="242.4" stroke="#77777e" stroke-width="1.3"/>
+<line x1="174" x2="174" y1="232.5" y2="241.5" stroke="#77777e" stroke-width="1.3"/>
+<line x1="176" x2="176" y1="231.0" y2="243.0" stroke="#77777e" stroke-width="1.3"/>
+<line x1="178" x2="178" y1="232.4" y2="241.6" stroke="#77777e" stroke-width="1.3"/>
+<line x1="180" x2="180" y1="219.4" y2="254.6" stroke="#77777e" stroke-width="1.3"/>
+<line x1="182" x2="182" y1="216.1" y2="257.9" stroke="#77777e" stroke-width="1.3"/>
+<line x1="184" x2="184" y1="222.4" y2="251.6" stroke="#77777e" stroke-width="1.3"/>
+<line x1="186" x2="186" y1="221.0" y2="253.0" stroke="#77777e" stroke-width="1.3"/>
+<line x1="188" x2="188" y1="218.9" y2="255.1" stroke="#77777e" stroke-width="1.3"/>
+<line x1="190" x2="190" y1="227.3" y2="246.7" stroke="#77777e" stroke-width="1.3"/>
+<line x1="192" x2="192" y1="228.2" y2="245.8" stroke="#77777e" stroke-width="1.3"/>
+<line x1="194" x2="194" y1="227.5" y2="246.5" stroke="#77777e" stroke-width="1.3"/>
+<line x1="196" x2="196" y1="224.2" y2="249.8" stroke="#77777e" stroke-width="1.3"/>
+<line x1="198" x2="198" y1="226.0" y2="248.0" stroke="#77777e" stroke-width="1.3"/>
+<line x1="200" x2="200" y1="229.0" y2="245.0" stroke="#77777e" stroke-width="1.3"/>
+<line x1="202" x2="202" y1="228.9" y2="245.1" stroke="#77777e" stroke-width="1.3"/>
+<line x1="204" x2="204" y1="230.1" y2="243.9" stroke="#77777e" stroke-width="1.3"/>
+<line x1="206" x2="206" y1="228.9" y2="245.1" stroke="#77777e" stroke-width="1.3"/>
+<line x1="208" x2="208" y1="231.5" y2="242.5" stroke="#77777e" stroke-width="1.3"/>
+<line x1="210" x2="210" y1="228.4" y2="245.6" stroke="#77777e" stroke-width="1.3"/>
+<line x1="212" x2="212" y1="227.7" y2="246.3" stroke="#77777e" stroke-width="1.3"/>
+<line x1="214" x2="214" y1="227.8" y2="246.2" stroke="#77777e" stroke-width="1.3"/>
+<line x1="216" x2="216" y1="229.1" y2="244.9" stroke="#77777e" stroke-width="1.3"/>
+<line x1="218" x2="218" y1="228.3" y2="245.7" stroke="#77777e" stroke-width="1.3"/>
+<line x1="220" x2="220" y1="232.6" y2="241.4" stroke="#77777e" stroke-width="1.3"/>
+<line x1="222" x2="222" y1="231.6" y2="242.4" stroke="#77777e" stroke-width="1.3"/>
+<line x1="224" x2="224" y1="228.9" y2="245.1" stroke="#77777e" stroke-width="1.3"/>
+<line x1="226" x2="226" y1="229.9" y2="244.1" stroke="#77777e" stroke-width="1.3"/>
+<line x1="228" x2="228" y1="231.5" y2="242.5" stroke="#77777e" stroke-width="1.3"/>
+<line x1="230" x2="230" y1="229.5" y2="244.5" stroke="#77777e" stroke-width="1.3"/>
+<line x1="232" x2="232" y1="230.9" y2="243.1" stroke="#77777e" stroke-width="1.3"/>
+<line x1="234" x2="234" y1="230.2" y2="243.8" stroke="#77777e" stroke-width="1.3"/>
+<line x1="236" x2="236" y1="232.2" y2="241.8" stroke="#77777e" stroke-width="1.3"/>
+<line x1="238" x2="238" y1="232.7" y2="241.3" stroke="#77777e" stroke-width="1.3"/>
+<line x1="240" x2="240" y1="218.2" y2="255.8" stroke="#77777e" stroke-width="1.3"/>
+<line x1="242" x2="242" y1="223.4" y2="250.6" stroke="#77777e" stroke-width="1.3"/>
+<line x1="244" x2="244" y1="221.7" y2="252.3" stroke="#77777e" stroke-width="1.3"/>
+<line x1="246" x2="246" y1="216.9" y2="257.1" stroke="#77777e" stroke-width="1.3"/>
+<line x1="248" x2="248" y1="224.4" y2="249.6" stroke="#77777e" stroke-width="1.3"/>
+<line x1="250" x2="250" y1="228.1" y2="245.9" stroke="#77777e" stroke-width="1.3"/>
+<line x1="252" x2="252" y1="228.4" y2="245.6" stroke="#77777e" stroke-width="1.3"/>
+<line x1="254" x2="254" y1="228.0" y2="246.0" stroke="#77777e" stroke-width="1.3"/>
+<line x1="256" x2="256" y1="224.1" y2="249.9" stroke="#77777e" stroke-width="1.3"/>
+<line x1="258" x2="258" y1="227.7" y2="246.3" stroke="#77777e" stroke-width="1.3"/>
+<line x1="260" x2="260" y1="228.7" y2="245.3" stroke="#77777e" stroke-width="1.3"/>
+<line x1="262" x2="262" y1="230.3" y2="243.7" stroke="#77777e" stroke-width="1.3"/>
+<line x1="264" x2="264" y1="225.5" y2="248.5" stroke="#77777e" stroke-width="1.3"/>
+<line x1="266" x2="266" y1="229.1" y2="244.9" stroke="#77777e" stroke-width="1.3"/>
+<line x1="268" x2="268" y1="230.6" y2="243.4" stroke="#77777e" stroke-width="1.3"/>
+<line x1="270" x2="270" y1="231.6" y2="242.4" stroke="#77777e" stroke-width="1.3"/>
+<line x1="272" x2="272" y1="231.8" y2="242.2" stroke="#77777e" stroke-width="1.3"/>
+<line x1="274" x2="274" y1="231.5" y2="242.5" stroke="#77777e" stroke-width="1.3"/>
+<line x1="276" x2="276" y1="229.3" y2="244.7" stroke="#77777e" stroke-width="1.3"/>
+<line x1="278" x2="278" y1="231.9" y2="242.1" stroke="#77777e" stroke-width="1.3"/>
+<line x1="280" x2="280" y1="232.5" y2="241.5" stroke="#77777e" stroke-width="1.3"/>
+<line x1="282" x2="282" y1="230.7" y2="243.3" stroke="#77777e" stroke-width="1.3"/>
+<line x1="284" x2="284" y1="231.9" y2="242.1" stroke="#77777e" stroke-width="1.3"/>
+<line x1="286" x2="286" y1="229.0" y2="245.0" stroke="#77777e" stroke-width="1.3"/>
+<line x1="288" x2="288" y1="232.6" y2="241.4" stroke="#77777e" stroke-width="1.3"/>
+<line x1="290" x2="290" y1="231.1" y2="242.9" stroke="#77777e" stroke-width="1.3"/>
+<line x1="292" x2="292" y1="230.3" y2="243.7" stroke="#77777e" stroke-width="1.3"/>
+<line x1="294" x2="294" y1="231.7" y2="242.3" stroke="#77777e" stroke-width="1.3"/>
+<rect x="345" y="125" width="1235" height="150" rx="10" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="363" y="157" font-size="20" fill="var(--ink)" font-weight="650" text-anchor="start">2  Split into bass, mids and highs</text>
+<text x="363" y="184" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">A frequency analysis (FFT) makes 32 bands from</text>
+<text x="363" y="207" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">30 Hz to 16 kHz. The volume is evened out,</text>
+<text x="363" y="230" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">so a quiet and a loud input read the same.</text>
+<rect x="960.0" y="140.3" width="13" height="106.7" rx="2" fill="#55555b"/>
+<rect x="978.6" y="164.2" width="13" height="82.8" rx="2" fill="var(--accent)"/>
+<rect x="997.2" y="176.8" width="13" height="70.2" rx="2" fill="var(--accent)"/>
+<rect x="1015.8" y="176.2" width="13" height="70.8" rx="2" fill="var(--accent)"/>
+<rect x="1034.4" y="190.9" width="13" height="56.1" rx="2" fill="var(--accent)"/>
+<rect x="1053.0" y="184.4" width="13" height="62.6" rx="2" fill="var(--accent)"/>
+<rect x="1071.6" y="192.3" width="13" height="54.7" rx="2" fill="var(--accent)"/>
+<rect x="1090.2" y="180.9" width="13" height="66.1" rx="2" fill="var(--accent)"/>
+<rect x="1108.8" y="186.0" width="13" height="61.0" rx="2" fill="#55555b"/>
+<rect x="1127.4" y="196.2" width="13" height="50.8" rx="2" fill="#55555b"/>
+<rect x="1146.0" y="208.0" width="13" height="39.0" rx="2" fill="#55555b"/>
+<rect x="1164.6" y="206.2" width="13" height="40.8" rx="2" fill="#55555b"/>
+<rect x="1183.2" y="208.6" width="13" height="38.4" rx="2" fill="#55555b"/>
+<rect x="1201.8" y="211.2" width="13" height="35.8" rx="2" fill="#55555b"/>
+<rect x="1220.4" y="190.7" width="13" height="56.3" rx="2" fill="#55555b"/>
+<rect x="1239.0" y="183.1" width="13" height="63.9" rx="2" fill="#55555b"/>
+<rect x="1257.6" y="195.2" width="13" height="51.8" rx="2" fill="#55555b"/>
+<rect x="1276.2" y="197.9" width="13" height="49.1" rx="2" fill="#55555b"/>
+<rect x="1294.8" y="188.1" width="13" height="58.9" rx="2" fill="#55555b"/>
+<rect x="1313.4" y="216.1" width="13" height="30.9" rx="2" fill="#55555b"/>
+<rect x="1332.0" y="212.6" width="13" height="34.4" rx="2" fill="#55555b"/>
+<rect x="1350.6" y="220.5" width="13" height="26.5" rx="2" fill="#55555b"/>
+<rect x="1369.2" y="216.3" width="13" height="30.7" rx="2" fill="#55555b"/>
+<rect x="1387.8" y="220.1" width="13" height="26.9" rx="2" fill="#55555b"/>
+<rect x="1406.4" y="219.8" width="13" height="27.2" rx="2" fill="#55555b"/>
+<rect x="1425.0" y="221.2" width="13" height="25.8" rx="2" fill="#55555b"/>
+<rect x="1443.6" y="224.4" width="13" height="22.6" rx="2" fill="#55555b"/>
+<rect x="1462.2" y="228.7" width="13" height="18.3" rx="2" fill="#55555b"/>
+<rect x="1480.8" y="228.3" width="13" height="18.7" rx="2" fill="#55555b"/>
+<rect x="1499.4" y="223.4" width="13" height="23.6" rx="2" fill="#55555b"/>
+<rect x="1518.0" y="223.9" width="13" height="23.1" rx="2" fill="#55555b"/>
+<rect x="1536.6" y="224.4" width="13" height="22.6" rx="2" fill="#55555b"/>
+<text x="960" y="266" font-size="14" fill="var(--muted)" font-weight="400" text-anchor="start">30 Hz</text>
+<text x="1552" y="266" font-size="14" fill="var(--muted)" font-weight="400" text-anchor="end">16 kHz</text>
+<polyline points="310,200 343,200" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+<polyline points="175,275 175,328" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+<polyline points="622,275 622,328" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+<polyline points="1120,275 1120,328" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#flow-h)"/>
+<polyline points="1460,275 1460,328" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+<rect x="40" y="330" width="270" height="110" rx="10" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="58" y="362" font-size="20" fill="var(--ink)" font-weight="650" text-anchor="start">Loudness</text>
+<text x="58" y="389" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">As the ear hears it, over</text>
+<text x="58" y="412" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">0.4 and 3 seconds</text>
+<rect x="345" y="330" width="555" height="110" rx="10" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="363" y="362" font-size="20" fill="var(--ink)" font-weight="650" text-anchor="start">What just got louder</text>
+<text x="363" y="389" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">Each band is compared with the moment before.</text>
+<text x="363" y="412" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">A sudden rise means something was hit.</text>
+<rect x="935" y="330" width="370" height="110" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+<text x="953" y="362" font-size="20" fill="var(--accent)" font-weight="650" text-anchor="start">Bass level</text>
+<text x="953" y="389" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">40 to 130 Hz, where the kick</text>
+<text x="953" y="412" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">and the low bass are</text>
+<rect x="1340" y="330" width="240" height="110" rx="10" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="1358" y="362" font-size="20" fill="var(--ink)" font-weight="650" text-anchor="start">Notes</text>
+<text x="1358" y="389" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">Clear tones from</text>
+<text x="1358" y="412" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">200 Hz to 5 kHz</text>
+<polyline points="175,440 175,498" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+<polyline points="475,440 475,498" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+<polyline points="770,440 770,498" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+<polyline points="1120,440 1120,498" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#flow-h)"/>
+<polyline points="1460,440 1460,498" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+<rect x="40" y="500" width="270" height="130" rx="10" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="58" y="532" font-size="20" fill="var(--ink)" font-weight="650" text-anchor="start">Energy</text>
+<text x="58" y="559" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">How loud is this moment,</text>
+<text x="58" y="582" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">compared with the last</text>
+<text x="58" y="605" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">two minutes?</text>
+<rect x="345" y="500" width="260" height="130" rx="10" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="363" y="532" font-size="20" fill="var(--ink)" font-weight="650" text-anchor="start">Tempo and beat</text>
+<text x="363" y="559" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">Finds the repeat in the last</text>
+<text x="363" y="582" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">8 seconds, 70 to 190 BPM,</text>
+<text x="363" y="605" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">and predicts the next beat</text>
+<rect x="640" y="500" width="260" height="130" rx="10" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="658" y="532" font-size="20" fill="var(--ink)" font-weight="650" text-anchor="start">Hits</text>
+<text x="658" y="559" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">Kick, bass note, mid, high.</text>
+<text x="658" y="582" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">On the beat: a kick.</text>
+<text x="658" y="605" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">Between beats: often bass.</text>
+<polyline points="607,565 638,565" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)" marker-start="url(#flow-n)"/>
+<rect x="1340" y="500" width="240" height="130" rx="10" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="1358" y="532" font-size="20" fill="var(--ink)" font-weight="650" text-anchor="start">Melody</text>
+<text x="1358" y="559" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">The leading line, and</text>
+<text x="1358" y="582" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">when a new note starts</text>
+<rect x="935" y="500" width="370" height="430" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+<text x="953" y="532" font-size="20" fill="var(--accent)" font-weight="650" text-anchor="start">Is it a drop?</text>
+<text x="953" y="559" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">The bass was away for about 3 seconds,</text>
+<text x="953" y="582" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">then comes back at once.</text>
+<line x1="960" x2="1280" y1="735" y2="735" stroke="var(--line-2)" stroke-width="1.5"/>
+<rect x="1175" y="605" width="26" height="130" fill="var(--accent)" opacity=".22"/>
+<polyline points="960,627 978,635 994,623 1010,633 1022,705 1050,713 1080,707 1110,715 1145,709 1175,711 1182,627 1201,619 1225,629 1250,620 1280,627" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>
+<text x="1088" y="691" font-size="15" fill="var(--muted)" font-weight="400" text-anchor="middle">bass away</text>
+<text x="960" y="755" font-size="14" fill="var(--muted)" font-weight="400" text-anchor="start">Sketch of the bass level over time</text>
+<text x="953" y="802" font-size="16" fill="var(--ink)" font-weight="400" text-anchor="start">Clear jump: called after 0.06 s</text>
+<text x="953" y="827" font-size="16" fill="var(--ink)" font-weight="400" text-anchor="start">Less clear: listens for 0.2 s</text>
+<text x="953" y="852" font-size="16" fill="var(--ink)" font-weight="400" text-anchor="start">Longer away or after a build: stronger</text>
+<text x="953" y="892" font-size="15" fill="var(--muted)" font-weight="400" text-anchor="start">Less than 3 s since the last drop: ignored</text>
+<polyline points="200,630 200,718" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+<rect x="110" y="720" width="200" height="210" rx="10" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="128" y="752" font-size="20" fill="var(--ink)" font-weight="650" text-anchor="start">Is it climbing?</text>
+<text x="128" y="779" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">Five lines over the</text>
+<text x="128" y="802" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">last bars: highs,</text>
+<text x="128" y="825" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">noise, hits,</text>
+<text x="128" y="848" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">loudness, pitch.</text>
+<text x="128" y="871" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">More rising =</text>
+<text x="128" y="894" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">a build.</text>
+<rect x="345" y="720" width="555" height="210" rx="10" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="363" y="752" font-size="20" fill="var(--ink)" font-weight="650" text-anchor="start">Where in the track are we?</text>
+<polyline points="475,630 475,718" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+<polyline points="770,630 770,718" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+<polyline points="310,845 343,845" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+<polyline points="935,845 902,845" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#flow-h)"/>
+<rect x="363" y="780" width="112" height="44" rx="22" fill="var(--surface-3)" stroke="#55555b" stroke-width="1.5"/>
+<text x="419" y="808" font-size="17" fill="var(--ink)" font-weight="600" text-anchor="middle">Steady</text>
+<text x="419" y="846" font-size="14" fill="var(--muted)" font-weight="400" text-anchor="middle">kick is running</text>
+<polyline points="476,802 492,802" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+<rect x="494" y="780" width="112" height="44" rx="22" fill="var(--surface-3)" stroke="#55555b" stroke-width="1.5"/>
+<text x="550" y="808" font-size="17" fill="var(--ink)" font-weight="600" text-anchor="middle">Break</text>
+<text x="550" y="846" font-size="14" fill="var(--muted)" font-weight="400" text-anchor="middle">kick, bass gone</text>
+<polyline points="607,802 623,802" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+<rect x="625" y="780" width="112" height="44" rx="22" fill="var(--surface-3)" stroke="#55555b" stroke-width="1.5"/>
+<text x="681" y="808" font-size="17" fill="var(--ink)" font-weight="600" text-anchor="middle">Build</text>
+<text x="681" y="846" font-size="14" fill="var(--muted)" font-weight="400" text-anchor="middle">climbing</text>
+<polyline points="738,802 754,802" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+<rect x="756" y="780" width="112" height="44" rx="22" fill="var(--surface-3)" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="812" y="808" font-size="17" fill="var(--accent)" font-weight="600" text-anchor="middle">Drop</text>
+<text x="812" y="846" font-size="14" fill="var(--muted)" font-weight="400" text-anchor="middle">bass is back</text>
+<text x="363" y="885" font-size="15" fill="var(--muted)" font-weight="400" text-anchor="start">The usual order. A drop can also come straight from Steady,</text>
+<text x="363" y="907" font-size="15" fill="var(--muted)" font-weight="400" text-anchor="start">and a break can end without one.</text>
+<rect x="1340" y="720" width="205" height="210" rx="10" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="1358" y="752" font-size="20" fill="var(--ink)" font-weight="650" text-anchor="start">Instruments</text>
+<text x="1358" y="779" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">A small neural</text>
+<text x="1358" y="802" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">network says 10</text>
+<text x="1358" y="825" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">times a second:</text>
+<text x="1358" y="848" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">drums? bass?</text>
+<text x="1358" y="871" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">voice?</text>
+<polyline points="622,930 622,983" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+<rect x="345" y="985" width="555" height="110" rx="10" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="363" y="1017" font-size="20" fill="var(--ink)" font-weight="650" text-anchor="start">Bar and phrase</text>
+<text x="363" y="1044" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">Counts 1-2-3-4 and phrases of 32 beats. A break, or the drop</text>
+<text x="363" y="1067" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">after it, resets the count. In a build: when is the drop due?</text>
+<polyline points="75,630 75,1148" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+<polyline points="210,930 210,1148" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+<polyline points="622,1095 622,1148" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+<polyline points="1120,930 1120,1148" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#flow-h)"/>
+<polyline points="1440,930 1440,1148" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+<polyline points="1563,630 1563,1148" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+<rect x="40" y="1150" width="1540" height="80" rx="10" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="58" y="1182" font-size="20" fill="var(--ink)" font-weight="650" text-anchor="start">3  One picture of the music, renewed every 10 ms</text>
+<text x="58" y="1209" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">Energy, beat, hits, bar, phrase, section, drop, melody and instruments, each with how sure the engine is where that matters.</text>
+<polyline points="400,1230 400,1283" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#flow-h)"/>
+<polyline points="1120,1230 1120,1283" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+<rect x="40" y="1285" width="745" height="104" rx="10" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="58" y="1317" font-size="20" fill="var(--ink)" font-weight="650" text-anchor="start">4  The director chooses the look</text>
+<text x="58" y="1344" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">Calm in a break, tension in a build, changes on the phrase.</text>
+<text x="58" y="1367" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">A drop gives a flash, a strong one also a new look.</text>
+<rect x="835" y="1285" width="745" height="104" rx="10" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.5"/>
+<text x="853" y="1317" font-size="20" fill="var(--ink)" font-weight="650" text-anchor="start">5  The look moves with the music</text>
+<text x="853" y="1344" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">Kicks, beat, bass and melody drive the movement directly,</text>
+<text x="853" y="1367" font-size="16" fill="var(--muted)" font-weight="400" text-anchor="start">then the picture goes to the LEDs.</text>
+<polyline points="785,1332 833,1332" fill="none" stroke="#77777e" stroke-width="2" marker-end="url(#flow-n)"/>
+</svg></div>
+  <figcaption class="cap">Drawn from version 0.3.6; in 0.3.7 a build can also go on after a drop. The waveform, the bars and the bass curve are sketches, and some smaller connections are left out.</figcaption></figure>
+</section>
+
+<section id="drops" class="block" data-nav="Drops">
+  <div class="head"><p class="eyebrow">Drops</p><h2>Fewer missed, and faster.</h2>
+  <p class="intro">Too many drops were missed. The old rules waited for a second kick. Now one question decides: did the bass come back at once after being away?</p></div>
+  <ol class="steps">
+    <li class="card"><p class="step">0.3.2</p><h3>Half were missed</h3><p class="body">A drop had to wait for a second kick, and mostly for a break that had been recognised before it.</p><ul><li>50 % of real drops heard</li><li>65 % of the heard ones are right</li></ul></li>
+    <li class="card"><p class="step">0.3.5</p><h3>The bass decides</h3><p class="body">The bass in the 0.2 seconds after a jump is compared with the three seconds before it.</p><ul><li>75 % of real drops heard</li><li>64 % of the heard ones are right</li></ul></li>
+    <li class="card"><p class="step">0.3.6</p><h3>A clear one is not waited out</h3><p class="body">A clear jump counts after 0.06 seconds. Only an unclear one is listened to for the full 0.2.</p><ul><li>75 % of real drops heard</li><li>62 % of the heard ones are right</li></ul></li>
+  </ol>
+  <figure class="flow"><h3>Ten minutes of one set: when did the light flash?</h3>
+  <div class="flow-scroll" tabindex="0" role="group" aria-label="Timeline, scrolls sideways on a small screen"><svg viewBox="70 222 1480 298" role="img" aria-label="Twelve real drops in ten minutes. 0.3.2 flashed on 5 of them and 3 times without one, 0.3.6 on 8 of them and 6 times without one." font-family="inherit"><line x1="300.0" x2="300.0" y1="228" y2="452" stroke="var(--line)"/>
+<text x="300.0" y="474" font-size="14" fill="var(--muted)" font-weight="400" text-anchor="middle">27:00</text>
+<line x1="421.0" x2="421.0" y1="228" y2="452" stroke="var(--line)"/>
+<text x="421.0" y="474" font-size="14" fill="var(--muted)" font-weight="400" text-anchor="middle">28:00</text>
+<line x1="542.0" x2="542.0" y1="228" y2="452" stroke="var(--line)"/>
+<text x="542.0" y="474" font-size="14" fill="var(--muted)" font-weight="400" text-anchor="middle">29:00</text>
+<line x1="663.0" x2="663.0" y1="228" y2="452" stroke="var(--line)"/>
+<text x="663.0" y="474" font-size="14" fill="var(--muted)" font-weight="400" text-anchor="middle">30:00</text>
+<line x1="784.0" x2="784.0" y1="228" y2="452" stroke="var(--line)"/>
+<text x="784.0" y="474" font-size="14" fill="var(--muted)" font-weight="400" text-anchor="middle">31:00</text>
+<line x1="905.0" x2="905.0" y1="228" y2="452" stroke="var(--line)"/>
+<text x="905.0" y="474" font-size="14" fill="var(--muted)" font-weight="400" text-anchor="middle">32:00</text>
+<line x1="1026.0" x2="1026.0" y1="228" y2="452" stroke="var(--line)"/>
+<text x="1026.0" y="474" font-size="14" fill="var(--muted)" font-weight="400" text-anchor="middle">33:00</text>
+<line x1="1147.0" x2="1147.0" y1="228" y2="452" stroke="var(--line)"/>
+<text x="1147.0" y="474" font-size="14" fill="var(--muted)" font-weight="400" text-anchor="middle">34:00</text>
+<line x1="1268.0" x2="1268.0" y1="228" y2="452" stroke="var(--line)"/>
+<text x="1268.0" y="474" font-size="14" fill="var(--muted)" font-weight="400" text-anchor="middle">35:00</text>
+<line x1="1389.0" x2="1389.0" y1="228" y2="452" stroke="var(--line)"/>
+<text x="1389.0" y="474" font-size="14" fill="var(--muted)" font-weight="400" text-anchor="middle">36:00</text>
+<line x1="1510.0" x2="1510.0" y1="228" y2="452" stroke="var(--line)"/>
+<text x="1510.0" y="474" font-size="14" fill="var(--muted)" font-weight="400" text-anchor="middle">37:00</text>
+<text x="80" y="263" font-size="18" fill="var(--ink)" font-weight="600" text-anchor="start">Real drops</text>
+<rect x="356.9" y="242" width="5" height="30" rx="2" fill="var(--ink)"/>
+<rect x="478.0" y="242" width="5" height="30" rx="2" fill="var(--ink)"/>
+<rect x="504.2" y="242" width="5" height="30" rx="2" fill="var(--ink)"/>
+<rect x="591.5" y="242" width="5" height="30" rx="2" fill="var(--ink)"/>
+<rect x="606.4" y="242" width="5" height="30" rx="2" fill="var(--ink)"/>
+<rect x="667.0" y="242" width="5" height="30" rx="2" fill="var(--ink)"/>
+<rect x="727.6" y="242" width="5" height="30" rx="2" fill="var(--ink)"/>
+<rect x="848.5" y="242" width="5" height="30" rx="2" fill="var(--ink)"/>
+<rect x="878.0" y="242" width="5" height="30" rx="2" fill="var(--ink)"/>
+<rect x="1253.0" y="242" width="5" height="30" rx="2" fill="var(--ink)"/>
+<rect x="1374.1" y="242" width="5" height="30" rx="2" fill="var(--ink)"/>
+<rect x="1487.5" y="242" width="5" height="30" rx="2" fill="var(--ink)"/>
+<text x="80" y="328" font-size="18" fill="var(--ink)" font-weight="600" text-anchor="start">Flashes in 0.3.2</text>
+<text x="80" y="351" font-size="15" fill="var(--muted)" font-weight="400" text-anchor="start">5 of 12 drops, 3 false</text>
+<path d="M474.5 324l12 12m0-12l-12 12" stroke="#ff7a6b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M588.0 324l12 12m0-12l-12 12" stroke="#ff7a6b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M602.9 324l12 12m0-12l-12 12" stroke="#ff7a6b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M724.1 324l12 12m0-12l-12 12" stroke="#ff7a6b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M874.5 324l12 12m0-12l-12 12" stroke="#ff7a6b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M1370.6 324l12 12m0-12l-12 12" stroke="#ff7a6b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M1484.0 324l12 12m0-12l-12 12" stroke="#ff7a6b" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="359.6" cy="330" r="8" fill="#7c7c86" stroke="var(--surface)" stroke-width="2"/>
+<circle cx="506.9" cy="330" r="8" fill="#7c7c86" stroke="var(--surface)" stroke-width="2"/>
+<circle cx="606.0" cy="351" r="6.5" fill="none" stroke="var(--muted)" stroke-width="2"/>
+<circle cx="670.4" cy="330" r="8" fill="#7c7c86" stroke="var(--surface)" stroke-width="2"/>
+<circle cx="851.9" cy="330" r="8" fill="#7c7c86" stroke="var(--surface)" stroke-width="2"/>
+<circle cx="876.2" cy="351" r="6.5" fill="none" stroke="var(--muted)" stroke-width="2"/>
+<circle cx="1255.8" cy="330" r="8" fill="#7c7c86" stroke="var(--surface)" stroke-width="2"/>
+<circle cx="1492.2" cy="351" r="6.5" fill="none" stroke="var(--muted)" stroke-width="2"/>
+<text x="80" y="403" font-size="18" fill="var(--ink)" font-weight="600" text-anchor="start">Flashes in 0.3.6</text>
+<text x="80" y="426" font-size="15" fill="var(--muted)" font-weight="400" text-anchor="start">8 of 12 drops, 6 false</text>
+<path d="M602.9 399l12 12m0-12l-12 12" stroke="#ff7a6b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M663.5 399l12 12m0-12l-12 12" stroke="#ff7a6b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M874.5 399l12 12m0-12l-12 12" stroke="#ff7a6b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M1370.6 399l12 12m0-12l-12 12" stroke="#ff7a6b" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="360.0" cy="405" r="8" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<circle cx="480.7" cy="405" r="8" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<circle cx="507.0" cy="405" r="8" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<circle cx="594.1" cy="405" r="8" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<circle cx="605.8" cy="426" r="6.5" fill="none" stroke="var(--muted)" stroke-width="2"/>
+<circle cx="668.2" cy="426" r="6.5" fill="none" stroke="var(--muted)" stroke-width="2"/>
+<circle cx="730.2" cy="405" r="8" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<circle cx="851.2" cy="405" r="8" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<circle cx="875.8" cy="426" r="6.5" fill="none" stroke="var(--muted)" stroke-width="2"/>
+<circle cx="896.9" cy="426" r="6.5" fill="none" stroke="var(--muted)" stroke-width="2"/>
+<circle cx="911.5" cy="426" r="6.5" fill="none" stroke="var(--muted)" stroke-width="2"/>
+<circle cx="998.7" cy="426" r="6.5" fill="none" stroke="var(--muted)" stroke-width="2"/>
+<circle cx="1255.8" cy="405" r="8" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<circle cx="1490.3" cy="405" r="8" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<circle cx="308" cy="503" r="7" fill="#7c7c86"/><circle cx="326" cy="503" r="7" fill="var(--accent)"/>
+<text x="342" y="508" font-size="15" fill="var(--muted)" font-weight="400" text-anchor="start">flash on a real drop</text>
+<path d="M524 497l12 12m0-12l-12 12" stroke="#ff7a6b" stroke-width="2.5" stroke-linecap="round"/>
+<text x="546" y="508" font-size="15" fill="var(--muted)" font-weight="400" text-anchor="start">real drop missed</text>
+<circle cx="702" cy="503" r="6.5" fill="none" stroke="var(--muted)" stroke-width="2"/>
+<text x="718" y="508" font-size="15" fill="var(--muted)" font-weight="400" text-anchor="start">flash without a real drop</text>
+</svg></div>
+  <figcaption class="cap">Ten minutes of a DJ set. Picked because it is close to the average of all 12 sets.</figcaption></figure>
+  <div class="split" style="margin-top:64px">
+    <div><h3>What the light does with it</h3><div class="bars">
+      <div class="bar-row"><p>Real drops that get a flash</p><div class="bar" style="--v:43"><span>0.3.2</span><b></b><i>43 %</i></div><div class="bar" style="--v:71"><span>0.3.5</span><b></b><i>71 %</i></div><div class="bar now" style="--v:69"><span>0.3.6</span><b></b><i>69 %</i></div></div>
+      <div class="bar-row"><p>Flashes that are on a real drop</p><div class="bar" style="--v:62"><span>0.3.2</span><b></b><i>62 %</i></div><div class="bar" style="--v:64"><span>0.3.5</span><b></b><i>64 %</i></div><div class="bar now" style="--v:62"><span>0.3.6</span><b></b><i>62 %</i></div></div>
+      <div class="bar-row"><p>How late the flash is, half are faster</p><div class="bar" style="--v:80"><span>0.3.2</span><b></b><i>0.40 s</i></div><div class="bar" style="--v:52"><span>0.3.5</span><b></b><i>0.26 s</i></div><div class="bar now" style="--v:26"><span>0.3.6</span><b></b><i>0.13 s</i></div></div>
+      
+    </div></div>
+    <div class="card table" style="margin-top:0"><table>
+      <thead><tr><th>Seven sets, never used before</th><th class="n">0.3.2</th><th class="n">0.3.5</th><th class="n">0.3.6</th></tr></thead>
+      <tbody>
+        <tr><th>Real drops heard (of 594)</th><td class="n">54 %</td><td class="n">73 %</td><td class="n now">73 %</td></tr>
+        <tr><th>Right among the heard ones</th><td class="n">66 %</td><td class="n">61 %</td><td class="n now">60 %</td></tr>
+        <tr><th>How late, half are faster</th><td class="n">0.34 s</td><td class="n">0.26 s</td><td class="n now">0.13 s</td></tr>
+      </tbody></table></div>
+  </div>
+  <p class="cap">The price is more flashes: 69 an hour instead of 43, and about 27 of them without a real drop instead of 16. That was a choice: rather a false drop than a missed one. All replays ran on a laptop, not on the board.</p>
+</section>
+
+<section id="risers" class="block" data-nav="Risers and builds">
+  <div class="head"><p class="eyebrow">Risers and builds</p><h2>Tension that leads somewhere.</h2>
+  <p class="intro">The riser is the light that grows in from the walls before a drop. It used to come on far too often, mostly for nothing. Two steps fixed most of that. The new drop rule then cost a little of it, and 0.3.7 brought most of that back.</p></div>
+  <ol class="steps">
+    <li class="card"><p class="step">0.3.0</p><h3>Too many, too short</h3><p class="body">Most wasted risers started while the bass was still running at full level. Four in ten lasted under three seconds.</p><ul><li>62 risers an hour</li><li>29 % end in a drop</li></ul></li>
+    <li class="card"><p class="step">0.3.1</p><h3>Only without the bass</h3><p class="body">A riser starts when the bass is away or the track is in a break. It rides out gaps of up to two seconds, but never runs on past a drop.</p><ul><li>35 risers an hour</li><li>49 % end in a drop</li></ul></li>
+    <li class="card"><p class="step">0.3.2</p><h3>More builds are heard</h3><p class="body">A break that is three seconds old and clearly noisier than the music before it now counts as a build.</p><ul><li>61 risers an hour</li><li>65 % end in a drop</li></ul></li>
+  </ol>
+  <div class="split" style="margin-top:64px">
+    <div><h3>As many as at the start, far better placed</h3><div class="bars">
+      <div class="bar-row"><p>Risers that end in a drop</p><div class="bar" style="--v:29"><span>0.3.0</span><b></b><i>29 %</i></div><div class="bar" style="--v:49"><span>0.3.1</span><b></b><i>49 %</i></div><div class="bar" style="--v:65"><span>0.3.2</span><b></b><i>65 %</i></div><div class="bar" style="--v:64"><span>0.3.6</span><b></b><i>64 %</i></div><div class="bar now" style="--v:62"><span>0.3.7</span><b></b><i>62 %</i></div></div>
+      <div class="bar-row"><p>Drops that get a riser</p><div class="bar" style="--v:27"><span>0.3.0</span><b></b><i>27 %</i></div><div class="bar" style="--v:27"><span>0.3.1</span><b></b><i>27 %</i></div><div class="bar" style="--v:65"><span>0.3.2</span><b></b><i>65 %</i></div><div class="bar" style="--v:59"><span>0.3.6</span><b></b><i>59 %</i></div><div class="bar now" style="--v:63"><span>0.3.7</span><b></b><i>63 %</i></div></div>
+    </div></div>
+    <div class="card table" style="margin-top:0"><table>
+      <thead><tr><th>12 sets</th><th class="n">0.3.0</th><th class="n">0.3.1</th><th class="n">0.3.2</th><th class="n">0.3.6</th><th class="n">0.3.7</th></tr></thead>
+      <tbody>
+        <tr><th>Risers an hour</th><td class="n">62</td><td class="n">35</td><td class="n">61</td><td class="n">58</td><td class="n now">64</td></tr>
+        <tr><th>Drops where the riser is clearly seen</th><td class="n">25 %</td><td class="n">25 %</td><td class="n">53 %</td><td class="n">47 %</td><td class="n now">50 %</td></tr>
+        <tr><th>Drops with a riser, after a break of 8 s or more</th><td class="n">38 %</td><td class="n">39 %</td><td class="n">68 %</td><td class="n">62 %</td><td class="n now">66 %</td></tr>
+        <tr><th>Risers under 3 seconds</th><td class="n">39 %</td><td class="n">25 %</td><td class="n">24 %</td><td class="n">32 %</td><td class="n now">31 %</td></tr>
+        <tr><th>Lit with no drop near, minutes an hour</th><td class="n">3.1</td><td class="n">2.1</td><td class="n">3.5</td><td class="n">2.8</td><td class="n now">3.2</td></tr>
+      </tbody></table></div>
+  </div>
+  <p class="cap">A “drop” here is the bass coming back after at least three seconds away, so small ones count too. In 0.3.6 a single bass hit before the real drop ended the build, and the riser with it. In 0.3.7 the build goes on when the bass leaves again. A climb over a bass that keeps running gets no riser.</p>
+</section>
+
+<section id="hearing" class="block split" data-nav="Hearing">
+  <div class="head"><p class="eyebrow">Hearing</p><h2>Kick, tempo, melody.</h2>
+  <p class="intro">The engine is judged against the separated drum, bass and vocal tracks of real music, not against its own opinion.</p>
+  <div class="card table"><table>
+    <thead><tr><th>Announced kicks, F1 at ±30 ms</th><th class="n">before</th><th class="n">after</th></tr></thead>
+    <tbody>
+      <tr><th>Mix 1</th><td class="n">0.53</td><td class="n now">0.65</td></tr>
+      <tr><th>Mix 2</th><td class="n">0.42</td><td class="n now">0.58</td></tr>
+      <tr><th>Mix 3</th><td class="n">0.39</td><td class="n now">0.47</td></tr>
+      <tr><th>Mix 4</th><td class="n">0.25</td><td class="n now">0.35</td></tr>
+      <tr><th>Mix 5</th><td class="n">0.33</td><td class="n now">0.37</td></tr>
+      <tr><th>Track 1</th><td class="n">0.71</td><td class="n now">0.72</td></tr>
+      <tr><th>Track 2</th><td class="n">0.31</td><td class="n now">0.51</td></tr>
+    </tbody></table></div>
+  <p class="cap">F1 is one score for missed and false kicks together; 1.00 is perfect.</p></div>
+  <ul class="sources">
+    <li><h3>The kick after a pickup note</h3><p class="body">Much house and techno has a short bass note just before the kick. The engine took that note for the kick and dropped the real one. Now the real kick is announced. Better on every one of the seven mixes, 0.42 to 0.52 on average.</p></li>
+    <li><h3>Latency moves only the output</h3><p class="body">To make up for the delay of the LEDs, the beat is announced early. The engine also <strong>listened</strong> by that early beat, and at 100 ms found only about half of the kicks. Now kicks, bass hits and drops are identical at 0, 40 and 100 ms.</p></li>
+    <li><h3>The “one” of the bar</h3><p class="body">A drop after a break starts the count, and the count is checked again once the beat has settled. On the test tracks the bar is right 68 % of the time (was 64 %), on one long mix 85 % (was 79 %).</p></li>
+    <li><h3>Cuts to a related tempo</h3><p class="body">After a cut from 140 to 93 BPM, for example, the old tempo stayed for good. Now the engine follows within 17 to 55 seconds.</p></li>
+    <li><h3>Melody when there is one</h3><p class="body">The melody layer now goes by how tonal the last two seconds were. Without a melody it is lit 31 % of the time on 42 tracks (was 87 %), and 12 % on ten DJ sets (was 86 %). The price: very quiet voices over drums no longer bring it on.</p></li>
+  </ul>
+</section>
+
+<section id="looks" class="block" data-nav="Looks">
+  <div class="head"><p class="eyebrow">Looks</p><h2>Ten new, eighteen reworked.</h2>
+  <p class="intro">The guide was simple: no jumps of the whole room, not the same on every strip, and always a clear movement on the beat.</p></div>
+  <ul class="looks" id="lookgrid"></ul>
+  <p class="cap">The pictures are small sketches of the idea, drawn for this page. They are not output of the engine.</p>
+  <div class="sub-h"><h3>Calmer, but still on the beat</h3><p class="body">Light now rises over 20 to 40 ms instead of jumping, blocks have soft edges, and a swell crosses the room under the beat.</p></div>
+  <div class="card table"><table>
+    <thead><tr><th>Look</th><th class="n">On the beat</th><th class="n">Swing of the room</th><th class="n">Movement of the LEDs</th></tr></thead>
+    <tbody><tr><th><code>drop-burst</code></th><td class="n">0.68 → 0.66</td><td class="n">2.63 → 1.52</td><td class="n">11.70 → 7.94</td></tr><tr><th><code>drop-ring</code></th><td class="n">0.58 → 0.49</td><td class="n">2.45 → 1.99</td><td class="n">17.67 → 14.97</td></tr><tr><th><code>riser-chase</code></th><td class="n">0.58 → 0.36</td><td class="n">1.78 → 1.81</td><td class="n">16.86 → 32.07</td></tr><tr><th><code>drop-hammer</code></th><td class="n">0.68 → 0.66</td><td class="n">3.13 → 1.36</td><td class="n">14.73 → 7.11</td></tr><tr><th><code>white-heat</code></th><td class="n">0.66 → 0.63</td><td class="n">2.36 → 1.56</td><td class="n">12.67 → 7.80</td></tr><tr><th><code>strobe-white</code></th><td class="n">0.05 → 0.69</td><td class="n">4.65 → 4.36</td><td class="n">38.34 → 18.80</td></tr><tr><th><code>strobe-colour</code></th><td class="n">−0.07 → 0.68</td><td class="n">3.46 → 3.36</td><td class="n">24.38 → 15.32</td></tr><tr><th><code>kick-ripple</code></th><td class="n">0.68 → 0.68</td><td class="n">3.38 → 2.28</td><td class="n">30.51 → 29.38</td></tr><tr><th><code>side-to-side</code></th><td class="n">0.68 → 0.55</td><td class="n">1.99 → 1.27</td><td class="n">9.12 → 8.62</td></tr><tr><th><code>fan-out</code></th><td class="n">0.56 → 0.56</td><td class="n">1.78 → 1.00</td><td class="n">8.40 → 5.11</td></tr><tr><th><code>musical-pulse</code></th><td class="n">0.67 → 0.67</td><td class="n">2.89 → 2.74</td><td class="n">12.84 → 13.00</td></tr><tr><th><code>beat-breath</code></th><td class="n">0.67 → 0.64</td><td class="n">2.80 → 1.63</td><td class="n">12.43 → 7.89</td></tr><tr><th><code>breathing</code></th><td class="n">−0.02 → −0.02</td><td class="n">0.09 → 0.09</td><td class="n">0.82 → 0.94</td></tr><tr><th><code>panels</code></th><td class="n">0.68 → 0.68</td><td class="n">1.56 → 1.32</td><td class="n">6.91 → 5.89</td></tr><tr><th><code>sequencer</code></th><td class="n">0.68 → 0.68</td><td class="n">1.05 → 0.89</td><td class="n">4.95 → 4.41</td></tr><tr><th><code>bass-bar</code></th><td class="n">0.67 → 0.67</td><td class="n">0.52 → 0.41</td><td class="n">8.37 → 3.24</td></tr><tr><th><code>slam</code></th><td class="n">0.68 → 0.68</td><td class="n">1.19 → 1.04</td><td class="n">8.20 → 6.09</td></tr><tr><th><code>square-rings</code></th><td class="n">0.58 → 0.51</td><td class="n">4.30 → 2.91</td><td class="n">30.25 → 25.70</td></tr></tbody></table></div>
+  <p class="cap">One minute of a DJ mix, eight folded strips. “On the beat” is the judge’s lift: higher follows the beat better. For the other two, lower is calmer. <code>riser-chase</code> is the exception: it moves more now and follows the beat less tightly, so the director picks it less often.</p>
+  <ul class="grid">
+    <li><h3>“Vary” does something</h3><p class="body">In 14 looks the button now turns direction, slant, order or starting point. Before, it changed nothing you could see.</p></li>
+    <li><h3>Strobes hit the beat</h3><p class="body">They flash once a beat and fade out. In eighth notes the limiter took every other flash away, and what was left was beside the beat.</p></li>
+    <li><h3>Rooms measured again</h3><p class="body">All looks were calibrated from scratch in nine rooms over the same five passages, so the director chooses from fresh figures.</p></li>
+  </ul>
+</section>
+
+<section id="light" class="block" data-nav="Light and safety">
+  <div class="head"><p class="eyebrow">Light and safety</p><h2>Nothing flashes by accident.</h2></div>
+  <ul class="grid">
+    <li><h3>A real flash limit</h3><p class="body">The limiter counts flashes instead of frames. It watches the brightest colour channel and strong red, for every output and for the whole room.</p></li>
+    <li><h3>No strobe on a drop</h3><p class="body">Big drops open with a flash and a new look, never with a strobe. A drop the engine saw coming now gets its flash too.</p></li>
+    <li><h3>One strobe switch</h3><p class="body">“Strobes off” now softens every flashing look and layer in the same way.</p></li>
+    <li><h3>Dark when the music stops</h3><p class="body">On pause and at the end of a track, the light goes out with the sound.</p></li>
+    <li><h3>Colours fade, looks stay</h3><p class="body">A new palette fades in under the running look and keeps its settings. Layers follow the colours of the look.</p></li>
+    <li><h3>Counting from the bar</h3><p class="body">Anything that happens every second or fourth beat starts on the “one”. A transition that is cut short goes on from the picture it had.</p></li>
+  </ul>
+</section>
+
+<section id="reliable" class="block split" data-nav="Reliability">
+  <div class="head"><p class="eyebrow">Reliability</p><h2>Hard to knock over.</h2>
+  <p class="intro">For a show without an operator, going dark is the worst fault. The engine was broken on purpose, down to killing it in the middle of a show. It came back with its look, layers and settings.</p></div>
+  <ul class="sources">
+    <li><h3>Hung sound input</h3><p class="body">If the input delivers nothing for two seconds, it is ended and started again.</p></li>
+    <li><h3>Broken looks and bad numbers</h3><p class="body">A look with an error leaves the stage; the show goes on. Invalid numbers can no longer get stuck in the light.</p></li>
+    <li><h3>A watchdog that watches the show</h3><p class="body">It used to see only that the program was alive. Now it notices when the show itself stands still.</p></li>
+    <li><h3>Settings that do not work are not saved</h3><p class="body">New settings are tried first and then written. Damaged files no longer keep the show from starting.</p></li>
+    <li><h3>Your changes survive</h3><p class="body">A change by hand is saved within 0.3 seconds instead of up to 20. After a crash, your layers, parameters and links come back too.</p></li>
+    <li><h3>A safer control page</h3><p class="body">Other websites can no longer send commands to the box, and a slow phone no longer holds it up.</p></li>
+  </ul>
+</section>
+
+<section id="page" class="block" data-nav="Page and tools">
+  <div class="head"><p class="eyebrow">Page and tools</p><h2>Easier to use and check.</h2></div>
+  <ul class="grid">
+    <li><h3>Search for looks</h3><p class="body">A search field in the look picker and in “All looks”.</p></li>
+    <li><h3>Version on the page</h3><p class="body">The control page and the log say which version is running, down to the commit.</p></li>
+    <li><h3>The page keeps up</h3><p class="body">If the room is changed somewhere else, every open page follows.</p></li>
+    <li><h3>Looks as filmstrips</h3><p class="body"><code>tools/perf/filmstrip.mjs</code> draws a look over several beats, for a before and after.</p></li>
+    <li><h3>Simulation like the real show</h3><p class="body">Every command builds the show the same way as live, with the room’s own calibration.</p></li>
+    <li><h3>A fingerprint of the hearing</h3><p class="body">A test notices when a clean-up changes anything the engine hears or decides.</p></li>
+    <li><h3>A warning when the input is too loud</h3><p class="body">An input that is cut off sounds fine in the room. With 20 dB too much, only 29 % of the drops are heard instead of 50 % (measured before 0.3.5). The page now says so, and also when one side is silent.</p></li>
+    <li><h3>The log of a night is kept</h3><p class="body">The end of a night could be lost, because the board starts with a wrong date after the plug is pulled. The clock is now put right first.</p></li>
+    <li><h3>A new room: wall and ceiling</h3><p class="body">Eight strips up the wall and across the ceiling, spreading like a fan. The engine treats a fan as one group now.</p></li>
+  </ul>
+</section>
+
+<section id="speed" class="block" data-nav="Speed">
+  <div class="head"><p class="eyebrow">Speed</p><h2>Smooth on the board.</h2>
+  <p class="intro">Measured on the ROCK 4C+ on 24 December: five minutes, 2,400 LEDs, the director on, no LEDs connected (commit <code>e38ff2d</code>). Later versions were not measured again.</p></div>
+  <ul class="figures">
+    <li class="card"><p class="figure">60<span>frames a second, held</span></p><p class="body">For the whole five minutes.</p></li>
+    <li class="card"><p class="figure">1.8<span>ms for a frame, on average</span></p><p class="body">There are 16.7 ms available.</p></li>
+    <li class="card"><p class="figure">4.3<span>ms for 99 of 100 frames</span></p><p class="body">Well inside the limit.</p></li>
+    <li class="card"><p class="figure">60<span>ms for the slowest frame</span></p><p class="body">A rare hiccup of about three frames.</p></li>
+  </ul>
+  <p class="cap">The same looks take slightly longer than before: 0.82 ms instead of 0.73 ms on average.</p>
+</section>
+
+<section id="dropped" class="block split" data-nav="Tried and dropped">
+  <div class="head"><p class="eyebrow">Tried and dropped</p><h2>What did not make it.</h2><p class="intro">Written down so that nobody has to try it twice.</p></div>
+  <ul class="sources">
+    <li><h3>Predicting drops with a trained model</h3><p class="body">Even with all signals it was only a little better than guessing. One simple noise signal did nearly as well.</p></li>
+    <li><h3>Calling every drop faster</h3><p class="body">With only 0.08 seconds of listening in every case, just 52 % of the drops heard were right. So only clear ones are called early.</p></li>
+    <li><h3>New builds that also confirm drops</h3><p class="body">Brought 22 more right drops, but 24 more false ones.</p></li>
+    <li><h3>“Correct” frequency bands</h3><p class="body">Right on paper, but the bar was then found far less often, because everything after it is tuned to the bands as they are.</p></li>
+    <li><h3>A wider window for pickup notes</h3><p class="body">Perfect on a synthetic loop, worse on six of seven real mixes.</p></li>
+    <li><h3>A moiré look</h3><p class="body">The strips on these walls stand too far apart. The fine rings broke up into dots.</p></li>
+  </ul>
+</section>
+
+<section id="commits" class="block" data-nav="All commits">
+  <div class="head"><p class="eyebrow">All commits</p><h2>The whole branch.</h2><p class="intro">34 commits since <code>b008903</code>, 164 files, 12,204 lines added and 2,920 removed. The full reasoning is in <code>docs/roadmap.md</code>.</p></div>
+  <ol class="commits"><li><span class="mono">47c4b95</span><span>0.3.7: a build goes on after a drop that was one hit</span><time>30 Dec</time></li><li><span class="mono">89d3919</span><span>Docs: a page of everything changed on this branch, up to 0.3.6; the new drop rule cost some risers</span><time>30 Dec</time></li><li><span class="mono">18560e8</span><span>Roadmap: ten hours, not 9.7</span><time>28 Dec</time></li><li><span class="mono">6f8fc96</span><span>0.3.6: a clear drop is not waited out</span><time>28 Dec</time></li><li><span class="mono">62d5fde</span><span>0.3.5: a drop is the bass coming back at once</span><time>28 Dec</time></li><li><span class="mono">62a31ff</span><span>0.3.4: the page says when the input is overdriven or a side is silent</span><time>28 Dec</time></li><li><span class="mono">f6b16cb</span><span>Board image: the clock is put right before the journal is flushed</span><time>28 Dec</time></li><li><span class="mono">272f631</span><span>0.3.3: a fan of strips is one family; room wall-ceiling-fan</span><time>25 Dec</time></li><li><span class="mono">906a066</span><span>Builds: a break that turns noisy is one (0.3.2)</span><time>24 Dec</time></li><li><span class="mono">2828259</span><span>Riser: starts with the bass away, rides out short gaps, never past a drop (0.3.1)</span><time>24 Dec</time></li><li><span class="mono">fd2d9cd</span><span>0.3.0: the page and the log say which software runs</span><time>24 Dec</time></li><li><span class="mono">8b90c62</span><span>led-wall-20: node-b at its fixed address; the board measured</span><time>24 Dec</time></li><li><span class="mono">e38ff2d</span><span>Tests: a stab now and then is no melody</span><time>23 Dec</time></li><li><span class="mono">2a4371a</span><span>Director: the melody line goes by how tonal the last seconds were, not by the track&#x27;s own floor</span><time>23 Dec</time></li><li><span class="mono">cf50233</span><span>Live: the watchdogs watch the hops, one snapshot of the show for jumps, crashes and moments, every command builds the show as live does</span><time>23 Dec</time></li><li><span class="mono">9a5ac7a</span><span>Tests: a digest of what the analysis hears and the director decides, every tracker, with and without a lead</span><time>23 Dec</time></li><li><span class="mono">1c85cbb</span><span>Roadmap: beat and kick changes, what was not kept; melody and speed looked at</span><time>23 Dec</time></li><li><span class="mono">19ce610</span><span>The kick after a pickup note is announced as the kick</span><time>23 Dec</time></li><li><span class="mono">b6d0fa8</span><span>Tempo: a cut into a tempo in a simple ratio to the old one is followed</span><time>23 Dec</time></li><li><span class="mono">b5cb5fd</span><span>Pro DJ Link: a steady clock out of whole beat numbers; the count goes on over a deck change</span><time>23 Dec</time></li><li><span class="mono">cb86237</span><span>The latency lead moves what is announced, not what is heard</span><time>23 Dec</time></li><li><span class="mono">7fc8997</span><span>Six simple looks: one strip, few strips, one colour, two colours, curtain, equalizer</span><time>23 Dec</time></li><li><span class="mono">20bb6ef</span><span>bass-bar and slam: a hill that wanders, broad blocks that swap; both measured again</span><time>23 Dec</time></li><li><span class="mono">60f84bd</span><span>simulate: with the room&#x27;s calibration, as live runs it</span><time>23 Dec</time></li><li><span class="mono">4147011</span><span>Strobes start on the beat and fade out; the bench calibrated again from nothing in nine rooms</span><time>23 Dec</time></li><li><span class="mono">0d07a47</span><span>Pause: the light goes out with the sound, and at the end of a track; strobes are not listed as kept off the stage</span><time>23 Dec</time></li><li><span class="mono">6fe398c</span><span>Page: a search over the looks, one for the list and for &quot;All looks&quot;</span><time>23 Dec</time></li><li><span class="mono">287ac5f</span><span>Looks: harsh ones calmed, lanes that differ, Vary turns something in every look; pendulum, gather, spiral, eclipse</span><time>23 Dec</time></li><li><span class="mono">00019af</span><span>Tool: looks as filmstrips, for a before and after</span><time>23 Dec</time></li><li><span class="mono">f4cc639</span><span>Tempo: no correlation for lags nothing reads (same numbers, less work)</span><time>23 Dec</time></li><li><span class="mono">9963fd3</span><span>Light: three flashes a second for the room and every output, colours fade under the look, clocks start on the bar</span><time>23 Dec</time></li><li><span class="mono">068b445</span><span>Looks: square roots without a call per point; every look held to the allocation budget</span><time>23 Dec</time></li><li><span class="mono">bbed9df</span><span>Server and start: nothing saved before it works, no page from elsewhere, slow clients and damaged files survived</span><time>23 Dec</time></li><li><span class="mono">8b80c1d</span><span>Reliability: a hung capture restarts, numbers that are none stay out, a look that throws is replaced</span><time>23 Dec</time></li></ol>
+</section>
