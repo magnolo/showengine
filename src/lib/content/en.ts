@@ -109,7 +109,7 @@ export const en = {
 		termAria: 'Example commands',
 		comments: ['# play a file onto the virtual installation', '# what would the director do? offline, with reasons', '# the product: a live input, all night'],
 		places: [
-			{ name: 'Show', text: 'Status, blackout, the next look, brightness, house lights, strobes, and where the night is. A phone opens here.' },
+			{ name: 'Show', text: 'Status, blackout, the next look, brightness, house lights, strobes, and where the night is. Four buttons note how a drop or a look was. A phone opens here.' },
 			{ name: 'Design', text: 'The room, the looks, their layers and the palette, on a virtual installation that shows what the LEDs will.' },
 			{ name: 'Analyse', text: 'Judge a look, compare two, and see what the engine hears while it hears it.' },
 			{ name: 'Setup', text: 'The input, the controllers found on the network, Wi-Fi, and the box itself.' }
